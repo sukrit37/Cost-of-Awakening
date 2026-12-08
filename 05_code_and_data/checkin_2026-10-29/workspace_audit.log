@@ -1,0 +1,9 @@
+{
+  "probe_episodes": 64,
+  "prepared_pilot_calls": 132,
+  "custom_candidates": 3,
+  "baseline_positive_replies": 1579,
+  "baseline_benign_controls": 1500,
+  "output": "C:\\Users\\great\\Downloads\\Social_Computing\\checkin_2026-10-29"
+}
+

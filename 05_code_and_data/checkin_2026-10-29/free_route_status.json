@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-29",
+  "inference_requests_attempted": 2,
+  "completed_responses": 0,
+  "observed_errors": [
+    "HTTP 429",
+    "HTTP 429"
+  ],
+  "automatic_retries": 0,
+  "paid_fallbacks": 0,
+  "quota_metadata_at_check": {
+    "is_free_tier": true,
+    "daily_limit": 50,
+    "daily_used": 0,
+    "daily_remaining": 50,
+    "recorded_usage": 0
+  },
+  "interpretation": "No live adoption or token-overhead result; endpoint cause not diagnosed."
+}

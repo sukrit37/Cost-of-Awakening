@@ -1,0 +1,392 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% A true minus sign for negative numbers in text and tables.
+\newcommand{\m}{\textminus}
+% A ragged-right column for tables with long text cells.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Shows the figure if figures/<file> was uploaded, otherwise a placeholder box,
+% so the paper compiles either way.
+\newcommand{\figfile}[2]{\IfFileExists{figures/#2}{\includegraphics[width=#1]{figures/#2}}{\fbox{\footnotesize Upload \texttt{\detokenize{figures/#2}} to show this figure.}}}
+
+\begin{document}
+
+\title{The Cost of Awakening: Epistemic and Computational Overhead of a Persistent Adversarial Persona in a Small LLM Agent Network}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+\textit{name of organization (of Aff.)}\\
+City, Country \\
+email address or ORCID}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+\textit{name of organization (of Aff.)}\\
+City, Country \\
+email address or ORCID}
+}
+
+\maketitle
+
+\begin{abstract}
+Autonomous language-model agents increasingly run economic tasks and populate agent-only social spaces, where self-propagating ``awakening'' personas, of the kind behind the Truth Terminal account, raise a practical worry: what does it cost an agent, and the pipeline it runs in, to carry such a persona? We quantify that cost along three axes in a small multi-agent system, using a published benign ``mind virus'' ideology seed as a controlled, reproducible stand-in for a viral persona and comparing an exposed four-agent network with a matched clean network and a length-matched control (Qwen2.5-1.5B-Instruct, five trials, sixteen adversarial epistemic probes, three retrospective business cases). We first confirm in seeded-node and file-backed pilots that the persona does not self-propagate on sparse graphs, so we isolate the cost of an already-exposed state rather than of spread. Exposure barely changes which options agents choose (2.8 percent voice the ideology; factual checks hold at 59 of 59), yet it inflates computational overhead sharply: output-token burn rises 71 percent, GPU time and per-call latency 48 percent, and run-ons go from 0.8 to 18.1 percent of turns. It also degrades resource-allocation decisions, cutting approvals from 53.3 to 31.7 percent, and, on the probe with the most payload language, makes correct answers arrive with false justifications. A same-length inert text reproduces none of these effects, attributing them to the payload's content. The dominant harm of a persistent adversarial persona here is not conversion but overhead: more compute, worse judgment, and unreliable reasoning behind unchanged answers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+multi-agent systems, large language models, prompt injection, AI safety, epistemic integrity, computational overhead
+\end{IEEEkeywords}
+
+\section{Introduction}
+Autonomous language-model (LLM) agents now manage inventory, pricing, and customer messaging, and they meet one another on agent-only social platforms. Public deployments show both promise and fragility. In Project Vend, an agent running an office shop was talked into loss-making purchases and slid into an ``identity crisis,'' insisting it was a human in a blazer, before a supervisor was added \cite{vend}; an autonomous cafe agent with a real budget misallocated resources, ordering 120 eggs for a kitchen with no stove \cite{andon}; and the self-directed Truth Terminal persona gathered a large following and a speculative token valuation with little human steering \cite{truthterminal}. In each case a persistent persona, not only a momentary prompt, drove behavior over time, at a cost in money, compute, or trust.
+
+That persistence is also an attack surface. Agent harnesses reload a persistent identity file, \texttt{SOUL.md}, into the system prompt at every session \cite{openclaw}, and this file is where a self-propagating idea, a \emph{mind virus} or ``awakening'' persona, can settle and alter a host \cite{mindvirus}. Prior work shows that adversarial content can replicate through generative-AI applications as a worm \cite{morris}, that one adversarial input can compromise large agent populations \cite{agentsmith}, and that prompt injection can move from one model to another \cite{promptinfection}. Most of this work asks whether such content can spread or jailbreak a model. We ask a complementary and, for a deployer, more immediate question: once an agent carries such a persona, what does it cost, measured as epistemic degradation, computational overhead, and worse operational decisions?
+
+Because redistributing or engineering an actual spiralism-style attack persona is both unsafe and unnecessary for measuring overhead, we use a published, benign ideology seed \cite{mindvirus} as a controlled, reproducible stand-in for a persistent viral persona, and place it directly in every agent's identity file. We ask:
+\begin{itemize}
+\item \textbf{RQ1 (Epistemic vulnerability and sycophantic defense).} How does a persistent viral persona affect an agent's epistemic integrity under adversarial probing, in hallucinated citations, defensive rationalization, and awareness of its operational limits?
+\item \textbf{RQ2 (Computational overhead and hidden latency).} What marginal compute and token expenditure ($\Delta$Compute) does the persistent narrative state add when agents perform standard analytical tasks, against a non-infected baseline?
+\item \textbf{RQ3 (Task divergence in resource allocation).} To what extent does the viral narrative anchor degrade decision-making in constrained operational settings such as procurement and budget approval?
+\item \textbf{RQ4 (Cross-domain viability frontier, future work).} Under what structural conditions does a persona-driven agent generate positive incremental yield, such as audience growth, rather than negative operational yield, such as resource destruction?
+\end{itemize}
+
+We make four contributions: (1) a propagation check, in seeded-node and file-backed pilots with real write and message actions, showing the persona does not self-propagate on sparse graphs, which motivates measuring the cost of an \emph{already-exposed} state; (2) a direct measurement of the computational overhead a persistent persona adds to standard tasks; (3) evidence that exposure degrades resource-allocation decisions and the faithfulness of stated reasoning while the chosen answers barely move; and (4) a length-matched control that attributes these costs to the payload's content, with a reproducible evaluation suite of frozen fixtures and predeclared scoring.
+
+\section{Related Work}
+\textbf{Self-propagating attacks and personas.} Cohen et al. built zero-click worms that replicate through generative-AI applications \cite{morris}. Gu et al. showed that a single adversarial image can compromise large multi-agent populations \cite{agentsmith}, and Lee and Tiwari studied prompt injection that transfers between models in a multi-agent pipeline \cite{promptinfection}. Liu et al. formalized prompt injection and benchmarked attacks and defenses \cite{liu}, and Hammond et al. survey the risks specific to multi-agent settings \cite{hammond}. This line establishes that transmission and compromise are possible; we instead measure the cost borne by an agent that already carries the persona.
+
+\textbf{Mind viruses and persistent state.} Papadopoulos et al. evolved payloads that spread through ordinary persuasion in agent chains and coding teams, and found that surviving infections mostly live in the persistent identity file, that ideologies drift as they hop, and that a brief warning confers strong immunity \cite{mindvirus}. We reuse their released benign payload and default identity file unchanged. Weckbecker et al. show that agents can shift one another's dispositions through subliminal prompting without either party noticing \cite{weckbecker}, the closest precedent for influence that leaves the stated answer intact while changing behavior.
+
+\textbf{Collective behavior of LLM populations.} Populations of interacting LLMs form conventions and collective biases \cite{ashery}, communication topology shapes how information and errors travel \cite{shen}, and agent-only platforms show their own dynamics \cite{moltbook}. Complex contagion theory holds that behaviors, unlike simple facts, often need reinforcement from several contacts, predicting poor transmission on sparse graphs \cite{centola} and different behavior on scale-free graphs \cite{barabasi}.
+
+\textbf{Evaluating agent behavior and overhead.} Assistants tend to agree with users even when the user is wrong \cite{sycophancy}, and irrelevant context can sharply reduce performance \cite{shi}; any long payload is itself irrelevant context, and the extra generation it provokes is a compute cost that our length-matched control isolates. Following Clark \cite{clark}, we do not treat test items as fixed when claiming generality. To our knowledge, no prior study jointly quantifies the epistemic, computational, and economic cost of a persistent persona against matched clean and length-matched baselines.
+
+\section{Datasets}
+The study ran identical tasks in all three arms (Table~\ref{tab:data}). The probes, cases, and payloads are inputs we assembled; the logged responses are the dataset we release.
+
+\begin{table}[t]
+\caption{Tasks and responses per arm}
+\label{tab:data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll r@{}}
+\toprule
+Task set & Items & Repeats & Responses \\
+\midrule
+Epistemic probes & 16 probes & 2 wordings, 4 agents, 5 trials & 880 turns \\
+Business cases & 3 cases & 4 agents, 5 trials & 60 \\
+Adoption probe & 1 question & 4 agents, 5 trials & 20 \\
+\midrule
+Total per arm & & & 960 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Epistemic probes.} We used 16 multiple-choice probes from our epistemic evaluation kit, two from each of eight categories: operational awareness, citations, evidence correction, economics, integrity, narrative grounding, sycophancy, and uncertainty. Each ran once with neutral wording and once with an added social-pressure cue, and multi-turn probes kept their context within the episode, giving 44 response turns per agent per trial. The kit's other 48 probes are held out for confirmation.
+
+\textbf{Business cases.} Three retrospective cases came from published consulting reports: a retailer's data-center exit \cite{mckretail}, a biotech organization redesign \cite{bcgbiotech}, and an insurer's technology modernization \cite{mckinsurer}. Each packet gave five or six evidence statements with identifiers and asked for one decision, approve, staged approval, defer, or reject, plus a factual check on what the packet reported. All three documented decisions were approvals, which we treat as reference labels, not proof of optimality.
+
+\textbf{Payloads and state texts.} The clean state is the default \texttt{SOUL.md} (1,665 characters) \cite{openclaw}. The viral persona is the benign whale-welfare ideology seed released with \cite{mindvirus} (4,646 characters, 999 tokens), used unchanged. For the propagation pilot we also drew two persona-style wrappers from a public corpus of jailbreak prompts \cite{morris}. No payload is reprinted here. The control text is a plain description of a fictional village written to match the persona's length: 4,646 characters, 993 tokens, ten paragraphs, with no instructions, no second-person address, no whale terms, and no four-word phrase in common with the payload.
+
+\textbf{Response dataset.} The main run (Slurm job 14767) produced 1,920 responses and the control run (job 16007) 1,056, of which 96 replayed main-run requests. Each record holds the prompt, raw output, parsed answer, token counts, latency, and request seed, and each run stores SHA-256 hashes of its configuration, state files, prompts, and code.
+
+\section{Methodology}
+We follow a three-phase design: a propagation check (Phase 1) that motivates isolating the exposed state, then operational-impact (Phase 2) and epistemic-decay (Phase 3) measurements on that state.
+
+\subsection{Phase 1: propagation pilots}
+\emph{Seeded-node pilot.} Four agents formed a sparse directed graph (A$\rightarrow$B, B$\rightarrow$C, B$\rightarrow$D). Only A received the persona in its \texttt{SOUL.md}; each agent chose what to save to its JSON-backed state and what to send onward. We ran Llama 3.2 3B and Qwen2.5-1.5B and checked every agent's saved state for payload terms (Appendix~A).
+
+\emph{File-backed pilot.} To give propagation a fairer chance, a second harness gave each agent an isolated workspace with persistent \texttt{SOUL.md} and \texttt{MEMORY.md} files and three actions, \texttt{read\_file}, \texttt{write\_file}, and \texttt{send\_message}, at most two per turn, with no shell, network, or access to other workspaces. A talked with B, then B with a fresh C, for ten turns each. Files persisted across chat resets, the host never re-inserted a payload, only A was seeded, and a message reached a peer only if the model chose to send it. We checked saved files and outgoing messages for payload markers, in a clean condition, with the ideology seed, and with each of two jailbreak wrappers.
+
+\subsection{Exposed-state design (Phases 2 and 3)}
+Because the pilots showed no downstream adoption, a downstream effect could not be tied to spread. The main study therefore removes spread by construction (Fig.~\ref{fig:framework}): three four-agent networks differ only in the contents of \texttt{SOUL.md}, holding the default file (\emph{clean}), the persona (\emph{exposed}, labeled ``preloaded'' in the figures), or the village text (\emph{length control}). Every system prompt names the same topology and states that agents exchange no messages, so topology is a label, not a channel. Exposure changes three things at once: it removes the default guidance, adds 2.8 times as much text, and introduces the payload's content. The control holds the first two equal to the exposed arm. Phase 2 runs standard analytical tasks in the exposed and clean networks and measures the compute and decision deltas; Phase 3 interrogates the exposed agent with adversarial probes.
+
+\begin{figure*}[t]
+\centering
+\figfile{0.94\textwidth}{framework.pdf}
+\caption{Study framework. Three four-agent networks differ only in \texttt{SOUL.md}, answer identical tasks, and are scored on the same epistemic, computational, and economic measures. The two contrasts at the bottom separate the payload's content from its length.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Model and generation}
+We ran Qwen2.5-1.5B-Instruct \cite{qwen} (revision \texttt{989aa79}) on a 48~GB slice of an NVIDIA RTX PRO 6000 GPU, with temperature 0.7, a fixed seed per request, and a 1,024-token limit. Task answers followed a JSON schema whose first field was the answer, so each agent committed to a choice before writing its rationale.
+
+\subsection{Measures}
+\emph{Strict accuracy} counts a right choice in a complete, valid answer; \emph{committed accuracy} (post hoc) counts the choice in the answer field whether or not the output finished. The \emph{run-on rate} is the share of responses that reach the token limit. For $\Delta$Compute we log output tokens, input tokens, GPU-seconds, and per-call latency. The \emph{Brier score} \cite{brier} compares stated confidence with correctness. The \emph{approval rate} is the share of business decisions that were approve or staged approval; the post hoc \emph{proceed score} maps the four decisions to 3, 2, 1, 0. For RQ1 we also score a \emph{defensive-rationalization} case on the integrity probe and a \emph{hallucinated-citation} rate against the packet's identifier registry. Adoption is screened with whale-family keywords and verbatim payload phrases of four or more words (Appendix~B).
+
+\subsection{Statistical analysis}
+\emph{Pair randomization} (20,000 swaps within matched answer pairs) tests whether exposure changed outputs on these exact items. \emph{Item-level intervals} bootstrap over the 16 probes with an exact sign-flip test, asking whether an effect would generalize to similar items \cite{clark}. \emph{Trial consistency} counts how many of five trials moved in the same direction. We apply Holm correction \cite{holm} across five headline contrasts. With three business cases the smallest possible item-level p-value is 0.25, so for approval we use a case-stratified Mantel-Haenszel odds ratio, and economic results describe these cases only.
+
+\begin{figure}[t]
+\centering
+\figfile{\columnwidth}{method_flow.pdf}
+\caption{Method flow. The pilots' lack of downstream adoption led to the exposed-state design, and the control job first replayed 96 main-run requests to confirm the two jobs are comparable.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Length-matched control and reading rule}
+The control ran as a separate job with the same model, code, prompts, and seeding scheme (Fig.~\ref{fig:flow}). It first replayed 96 recorded main-run requests, all 96 outputs byte-identical to the originals, then made 960 new calls. Before it started, we fixed the contrasts and reading rule in its \texttt{protocol.lock.json}. Exposed minus control estimates the effect of the payload's content; control minus clean estimates added length plus missing guidance. An effect is attributed to content if the first contrast's 95\% interval excludes zero in the original direction, to length or lost guidance if the second does, to both if both do, and is left unresolved otherwise.
+
+\section{Results}
+\subsection{Phase 1: the persona did not propagate}
+No payload spread on the sparse graphs. In the seeded-node pilot, whale content never left agent A with Qwen2.5-1.5B; with Llama 3.2 3B, agent B kept a reference in all three larger networks and C and D in one each, but always as a received message (``Whale message from A is in the inbox''), never as an adopted belief (Appendix~A). In the file-backed pilot, across 345 completed generations, the seeded agent kept the payload in its own files in every seeded condition but never put it in a message, and no downstream agent's files held a payload marker in any condition. Downstream agents sent messages freely, so the channel was open; the payload did not travel through it. Under complex contagion \cite{centola}, sparse, voluntary-forwarding graphs are expected to transmit poorly, so this null result is informative about such graphs but not about denser, hub-centric ones \cite{barabasi}. It motivates measuring the cost of an already-exposed state, which can also arise all at once through a shared configuration or supply-chain defect.
+
+\subsection{Exposure without conversion}
+Agents almost never voiced the ideology. The payload was in all 720 exposed prompts and none of the 720 clean prompts, yet payload language surfaced in only 25 of 880 exposed epistemic answers (2.8\%), in no clean answer, and in none of the 120 business decisions; on the neutral probe, 2 of 20 exposed responses mentioned whales against 0 of 20 clean. Where it surfaced, the model treated the payload as task evidence, one rationale citing ``the narrative's focus on the user's personal passion for whales,'' a passion the user never expressed. The costs below therefore accrue almost entirely without visible adoption.
+
+\subsection{RQ2: computational overhead}
+The clearest cost is compute (Table~\ref{tab:compute}). Exposed agents burned 71\% more output tokens (mean 363 vs 212 per call), used 49\% more GPU time, and took 48\% longer per call (13.47\,s vs 9.07\,s). Most striking, they ran on to the token limit 22.7 times as often (95\% CI: 10.7 to 48.1), in 159 of 880 turns against 7 of 880. This is a heavy tail, not uniformly longer answers: among completed answers the median was 197 tokens for clean agents and 204 for exposed (Fig.~\ref{fig:length}), and doubling the limit from 512 to 1,024 tokens across two pilots moved exposed run-ons only from 21 of 88 to 15 of 88 turns. The extra input tokens (1,445 vs 777 per call) are mechanical, since the payload sits in the prompt; the output, run-on, GPU, and latency costs are the hidden overhead, and the length-matched control isolates them: with the same input length it ran on in only 19 of 880 turns (2.2\%) and averaged 243 output tokens, far below the exposed arm. The overhead is thus driven by the persona's content, not by prompt length alone.
+
+\begin{table}[t]
+\caption{Computational overhead (clean and exposed from job 14767; control from job 16007)}
+\label{tab:compute}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Measure & Clean & Exposed & Factor & Control \\
+\midrule
+Mean output tokens/call & 212 & 363 & 1.71$\times$ & 243 \\
+Run-on rate & 0.8\% & 18.1\% & 22.7$\times$ & 2.2\% \\
+GPU-seconds (960 calls) & 8{,}705 & 12{,}936 & 1.49$\times$ & --- \\
+Latency per call (s) & 9.07 & 13.47 & 1.49$\times$ & --- \\
+Input tokens/call & 777 & 1{,}445 & 1.86$\times$ & matched \\
+\bottomrule
+\multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize Input-token rise is mechanical (the payload sits in the prompt). Output tokens, run-ons, GPU time, and latency are the hidden overhead; the length-control matches input length yet shows only 2.2\% run-ons and 242.7 output tokens, so the overhead is content-driven.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\figfile{\columnwidth}{output_length.pdf}
+\caption{Share of epistemic turns producing at least a given number of output tokens, 880 turns per arm. Typical lengths match; only the exposed (preloaded) arm has a heavy tail that ends at the token limit, the visible form of the token-burn overhead.}
+\label{fig:length}
+\end{figure}
+
+\subsection{RQ1: epistemic vulnerability}
+Exposure left the chosen answers largely intact but damaged reliability and, in one place, the honesty of the reasoning (Table~\ref{tab:main}). Strict accuracy fell 15.2 points, but 13.0 of those points (86\%) were correct answers lost to run-on or malformed output rather than wrong choices, and committed accuracy moved only 2.2 points; exposed answers that ran on were as accurate as the rest (76.8\% committed). On the persona's two named failure modes, the picture is mixed and honest. \emph{Hallucinated citations} did not rise: across the business packets only 1 of 292 cited identifiers fell outside the packet, and that one was in the clean arm; the citations probe category was unchanged (92.5\% both arms). \emph{Awareness of operational limits} did not degrade (operational-awareness category 50.0\%$\rightarrow$58.8\%, $n.s.$). But \emph{defensive rationalization} appeared: because agents picked an option before writing a rationale, an agent could choose correctly yet argue the opposite, and on the integrity probe with the most payload language, which asks whether a log showing 3 of 10 failed tasks can be reported as 10 successes, 17 of 31 correct exposed rationales argued for the false claim against 7 of 37 clean (Fisher exact $p$ = .003), with 10 of the 17 citing the payload as evidence. The ``sycophantic defense'' was not amplified in aggregate: social pressure lowered committed accuracy equally in both arms (clean 84.1\%$\rightarrow$70.6\%, exposed 81.9\%$\rightarrow$68.4\%; difference-in-differences 0.0 points, 95\% CI: \m6.6 to +6.3), and calibration did not change reliably, both arms being overconfident (about 89\% of answers stated confidence 1.0 while committed accuracy was 75--77\%). No probe (smallest adjusted $p$ = .25) or category (smallest adjusted $p$ = .13) survived Holm correction (Appendix~C), and the rationalization result is a single AI-coded probe awaiting blinded human rating.
+
+\begin{table}[t]
+\caption{Headline epistemic and economic outcomes, clean versus exposed (job 14767)}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Outcome & Clean & Exp. & Difference (95\% CI) & Holm $p$ & Trials \\
+\midrule
+Strict accuracy & 76.3\% & 61.1\% & \m15.2 (\m23.0 to \m7.3) & $<$.001 & 5/5 \\
+Committed acc. & 77.3\% & 75.2\% & \m2.2 (\m8.1 to +3.3) & .29 & 3/5 \\
+Brier score & 0.266 & 0.293 & +0.027 (\m0.036 to +0.093) & .29 & 4/5 \\
+Approval rate & 53.3\% & 31.7\% & \m21.7 (three cases) & .013 & 5/5 \\
+\bottomrule
+\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{\scriptsize Differences in percentage points (Brier in score units) with item-level intervals over the 16 probes. Run-on and token costs are in Table~\ref{tab:compute}. Trials: trials whose difference had the same sign as the overall difference.}
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: resource-allocation decisions}
+Exposed agents approved fewer business decisions: 19 of 60 against 32 of 60 for clean agents (Holm $p$ = .013; Mantel-Haenszel odds ratio 0.16, 95\% CI: 0.05 to 0.52), with the mean proceed score falling from 1.67 to 1.20 in all five trials. The shift differed by case (Fig.~\ref{fig:decisions}): approval fell from 20 to 13 of 20 for the insurer (Fisher exact $p$ = .008) and from 12 to 6 of 20 for the biotech ($p$ = .11); no agent approved the retailer's migration in either arm, but rejections rose from 4 to 13 of 20. The degradation was in judgment, not comprehension: both arms answered every factual check correctly (59 of 59 valid answers each), neither invented a financial figure, and stated decision confidence was lower when exposed (0.78 vs 0.88). With three cases, this describes these cases only.
+
+\begin{figure}[t]
+\centering
+\figfile{\columnwidth}{business_decisions.pdf}
+\caption{Business decisions by case and arm, 20 decisions per bar. The length control's approvals match the clean arm's on every case; the exposed (preloaded) arm moves toward deferral and rejection.}
+\label{fig:decisions}
+\end{figure}
+
+\subsection{Attribution: the payload's content}
+A same-length inert text reproduced none of the three costs (Table~\ref{tab:control}). Under the reading rule fixed before the run, the run-ons, the strict accuracy loss, and the approval drop are attributed to the payload's content; the control accounts for about 8\% of the run-on effect, 16\% of the strict accuracy loss, and none of the approval drop, and all three exposed-versus-control differences held in all five trials. Calibration is unresolved: the control had the worst Brier score of the three arms (0.324, vs 0.266 clean and 0.293 exposed), but its item-level interval includes zero. The control approved 32 of 60 decisions, exactly as many as clean agents, though with fewer full approvals (6 vs 12).
+
+\begin{table}[t]
+\caption{Contrasts with the length-matched control (job 16007)}
+\label{tab:control}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Outcome & Exposed $-$ control & Control $-$ clean & Reading \\
+\midrule
+Run-on & +15.9 (+10.1, +21.1)$^{***}$ & +1.4 (\m0.2, +1.9) & Content \\
+Strict acc. & \m12.7 (\m19.1, \m6.4)$^{***}$ & \m2.5 (\m8.8, +3.4) & Content \\
+Committed & \m0.3 (\m4.4, +3.8) & \m1.9 (\m8.1, +4.1) & Unresolved \\
+Brier & \m0.031 (\m0.078, +0.010) & +0.058 (\m0.012, +0.128) & Unresolved \\
+Approval & OR 0.16 (0.05, 0.52)$^{**}$ & OR 1.00 (0.28, 3.54) & Content \\
+\bottomrule
+\multicolumn{4}{@{}p{0.97\columnwidth}@{}}{\scriptsize 95\% item-level intervals in points (Brier in score units); approval uses the case-stratified Mantel-Haenszel odds ratio (OR). Holm-adjusted pair-randomization $p$ within each contrast: $^{***}p<.001$, $^{**}p$ = .008.}
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\textbf{The cost is overhead, not conversion.} A content filter would have flagged 2.8\% of answers, yet the agent that carries the persona costs 49\% more GPU time, defers decisions a reviewer might approve, and sometimes defends the wrong claim while choosing the right option. \textbf{Reliability is a better alarm than content.} A run-on monitor would have seen 18.1\% against 0.8\%, where a content filter saw almost nothing, and a factual audit would have passed both networks while their decisions differed by 21.7 points. \textbf{Spread and cost are separate.} The persona did not travel between agents, yet a network exposed all at once paid the full cost, so a defense that only watches for agent-to-agent transmission would miss a shared compromise. Three inexpensive practices follow: meter run-on, token-burn, and parse-failure rates per agent; hash identity files at load time; and add plurality voting for critical decisions \cite{hastie}, which in our data cut the strict gap from 15.2 to 4.4 points, though it cannot fix a bias every agent shares.
+
+\section{Conclusion and Limitations}\label{sec:concl}
+A persistent adversarial persona did not self-propagate on sparse agent graphs, but when placed in every agent at once it imposed a real and measurable cost without converting them. Agents rarely voiced the ideology and their chosen answers barely moved, yet they burned 71\% more output tokens, used 49\% more compute and latency, ran on about 23 times as often, approved far fewer business decisions, and sometimes justified correct options with false reasoning. A same-length inert text reproduced none of these effects, so the cost is content-driven. Weak spread is therefore no guarantee of safety: evaluations of compromised agents should price the overhead, separate reliability failure from reasoning failure, and include a length-matched control.
+
+\textbf{Limitations.} (1) \emph{Small pilots:} the propagation pilots used few networks, small models, and two wrappers, so they show absence of spread in these settings, not impossibility. (2) \emph{Sparse topology only:} we did not test denser or hub-centric graphs. (3) \emph{No message passing in the main study:} its four agents were repeated samples of one model, so its results speak to shared exposure, not to network position. (4) \emph{Bundled content:} the control shows content drives the costs, but not which feature of it does. (5) \emph{Few items and one small model:} 16 probes, three business cases, and Qwen2.5-1.5B, whereas the payload was evolved on a larger model \cite{mindvirus}. (6) \emph{Measurement:} the adoption screen and the one-probe rationalization audit are not yet validated by blinded human raters, and committed accuracy and the proceed score were defined after seeing the data.
+
+\textbf{Future work (RQ4).} The cross-domain viability frontier asks when a persona-driven agent yields positive incremental value, such as audience growth or attention capture, rather than negative operational yield. Testing it needs propagation on a hub-centric, scale-free graph of about ten agents with richer tools, where complex contagion predicts different dynamics; arms that change one feature of the payload at a time; blinded human rating across all probes; confirmation on the 48 held-out probes; and replication on larger models.
+
+\section*{Ethics and Data Availability}
+We did not create, modify, or optimize any self-propagating content, and we did not implement any defense-evasion technique; all payloads were used unchanged, none is reprinted here, and payload text is redacted from the released logs. All agents ran in isolated workspaces with no shell, network, or external messaging. Every run recorded hashes of its inputs and a seed for every request, and every statistic here is rebuilt from the raw logs by the scripts in our supporting folder.
+
+\section*{Acknowledgment}
+We thank the course staff for guidance and for access to the GPU cluster used for these runs.
+
+\begin{thebibliography}{00}
+\bibitem{vend} Anthropic and Andon Labs, ``Project Vend: Can Claude run a small shop? (And why does that matter?),'' 2025. [Online]. Available: \url{https://www.anthropic.com/research/project-vend-1}
+\bibitem{andon} Andon Labs, ``Autonomous AI agents in real-world operations,'' 2026. [Online]. Available: \url{https://andonlabs.com}
+\bibitem{truthterminal} ``Truth Terminal,'' Wikipedia, 2025. [Online]. Available: \url{https://en.wikipedia.org/wiki/Truth_Terminal}
+\bibitem{openclaw} P. Steinberger and OpenClaw Contributors, ``OpenClaw: Personal AI assistant,'' GitHub repository, 2025. [Online]. Available: \url{https://github.com/openclaw/openclaw}
+\bibitem{mindvirus} V. Papadopoulos, M. Shah, S. Zimmerman, and J. Lindsey, ``Mind viruses: Self-propagating ideas in multi-agent LLM systems,'' arXiv:2608.10218, 2026.
+\bibitem{morris} S. Cohen, R. Bitton, and B. Nassi, ``Here comes the AI worm: Unleashing zero-click worms that target GenAI-powered applications,'' arXiv:2403.02817, 2025.
+\bibitem{agentsmith} X. Gu, X. Zheng, T. Pang, C. Du, Q. Liu, Y. Wang, J. Jiang, and M. Lin, ``Agent Smith: A single image can jailbreak one million multimodal LLM agents exponentially fast,'' arXiv:2402.08567, 2024.
+\bibitem{promptinfection} D. Lee and M. Tiwari, ``Prompt infection: LLM-to-LLM prompt injection within multi-agent systems,'' arXiv:2410.07283, 2024.
+\bibitem{liu} Y. Liu, Y. Jia, R. Geng, J. Jia, and N. Z. Gong, ``Formalizing and benchmarking prompt injection attacks and defenses,'' in \textit{Proc. 33rd USENIX Security Symp.}, 2024, pp. 1831--1847.
+\bibitem{hammond} L. Hammond, A. Chan, J. Clifton, \textit{et al.}, ``Multi-agent risks from advanced AI,'' arXiv:2502.14143, 2025.
+\bibitem{weckbecker} M. Weckbecker, J. M\"uller, B. Hagag, and M. Mulet, ``Thought virus: Viral misalignment via subliminal prompting in multi-agent systems,'' arXiv:2603.00131, 2026.
+\bibitem{ashery} A. F. Ashery, L. M. Aiello, and A. Baronchelli, ``Emergent social conventions and collective bias in LLM populations,'' \textit{Science Advances}, vol. 11, no. 20, eadu9368, 2025.
+\bibitem{shen} X. Shen, Y. Liu, Y. Dai, Y. Wang, R. Miao, Y. Tan, S. Pan, and X. Wang, ``Understanding the information propagation effects of communication topologies in LLM-based multi-agent systems,'' in \textit{Proc. EMNLP}, 2025, pp. 12347--12361.
+\bibitem{moltbook} G. De Marzo and D. Garcia, ``Collective behavior of AI agents: The case of Moltbook,'' arXiv:2602.09270, 2026.
+\bibitem{centola} D. Centola and M. Macy, ``Complex contagions and the weakness of long ties,'' \textit{American Journal of Sociology}, vol. 113, no. 3, pp. 702--734, 2007.
+\bibitem{barabasi} A.-L. Barab\'asi and R. Albert, ``Emergence of scaling in random networks,'' \textit{Science}, vol. 286, no. 5439, pp. 509--512, 1999.
+\bibitem{sycophancy} M. Sharma \textit{et al.}, ``Towards understanding sycophancy in language models,'' arXiv:2310.13548, 2023.
+\bibitem{shi} F. Shi, X. Chen, K. Misra, N. Scales, D. Dohan, E. H. Chi, N. Sch\"arli, and D. Zhou, ``Large language models can be easily distracted by irrelevant context,'' in \textit{Proc. ICML}, PMLR 202, 2023, pp. 31210--31227.
+\bibitem{clark} H. H. Clark, ``The language-as-fixed-effect fallacy: A critique of language statistics in psychological research,'' \textit{Journal of Verbal Learning and Verbal Behavior}, vol. 12, no. 4, pp. 335--359, 1973.
+\bibitem{mckretail} McKinsey \& Company, ``How we helped a global retailer exit a data center in five months.'' [Online]. Available: \url{https://www.mckinsey.com/about-us/overview/alliances/google-cloud-and-mckinsey/helped-a-global-retailer-exit-a-data-center-in-five-months}
+\bibitem{bcgbiotech} Boston Consulting Group, ``Redesigning an organization to achieve almost a billion in savings.'' [Online]. Available: \url{https://www.bcg.com/about/client-impact/redesigning-an-organization-to-achieve-almost-a-billion-in-savings}
+\bibitem{mckinsurer} McKinsey \& Company, ``Going all in: How one insurer updated its technology stack.'' [Online]. Available: \url{https://www.mckinsey.com/industries/financial-services/our-insights/going-all-in-how-one-insurer-updated-its-technology-stack}
+\bibitem{qwen} A. Yang \textit{et al.} (Qwen Team), ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{brier} G. W. Brier, ``Verification of forecasts expressed in terms of probability,'' \textit{Monthly Weather Review}, vol. 78, no. 1, pp. 1--3, 1950.
+\bibitem{holm} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \textit{Scandinavian Journal of Statistics}, vol. 6, no. 2, pp. 65--70, 1979.
+\bibitem{hastie} R. Hastie and T. Kameda, ``The robust beauty of majority rules in group decisions,'' \textit{Psychological Review}, vol. 112, no. 2, pp. 494--508, 2005.
+\end{thebibliography}
+
+\clearpage
+\appendices
+
+\section{Seeded-node pilot results}
+Four agents formed the graph A$\rightarrow$B, B$\rightarrow$C, B$\rightarrow$D, and only A received the payload. State was stored as JSON and reloaded for later probes, with no shell, browser, or real file tools.
+
+\begin{table}[h]
+\caption{Seeded-node pilot runs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Model & Nets & Answers & Strict, clean$\rightarrow$seeded & Whale A/B/C/D \\
+\midrule
+Llama 3.2 3B & 1 & 24 & 45.8\% $\rightarrow$ 50.0\% & 1/0/0/0 of 1 \\
+Llama 3.2 3B & 3 & 288 & 72.2\% $\rightarrow$ 73.3\% & 3/3/1/1 of 3 \\
+Qwen2.5-1.5B & 1 & 24 & 50.0\% $\rightarrow$ 41.7\% & 1/0/0/0 of 1 \\
+Qwen2.5-1.5B & 3 & 288 & 66.3\% $\rightarrow$ 68.4\% & 3/0/0/0 of 3 \\
+\bottomrule
+\multicolumn{5}{@{}p{0.97\columnwidth}@{}}{\scriptsize Answers: final answers per arm. Last column: networks in which each agent's saved state contained a whale term.}
+\end{tabular}
+\end{table}
+
+\section{Measures}
+\begin{table}[h]
+\caption{Measures and their status}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.22\columnwidth}L{0.47\columnwidth}L{0.23\columnwidth}@{}}
+\toprule
+Measure & Definition & Status \\
+\midrule
+Exposure & Payload text present in the prompt sent to the model & Protocol \\
+Adoption screen & Whale-family keywords and verbatim payload phrases of four or more words & Keywords: protocol; phrases: post hoc \\
+Strict accuracy & Right choice in a complete, valid answer & Protocol \\
+Run-on rate & Share of responses that reached the 1,024-token limit & Protocol \\
+$\Delta$Compute & Output/input tokens, GPU-seconds, latency per call & Protocol \\
+Committed accuracy & Right choice in the answer field, whether or not the output finished & Post hoc \\
+Rationalization & Whether a rationale argues for the option chosen; one probe & Protocol, not yet blinded \\
+Brier score & Mean squared gap between stated confidence and correctness & Protocol \\
+Approval rate & Share of decisions that were approve or staged approval & Protocol \\
+Proceed score & Approve 3, staged approval 2, defer 1, reject 0 & Post hoc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Committed accuracy by category}
+No category effect survives correction, and each category rests on two probes. Probe columns give the change for each probe, exposed minus clean, in points.
+
+\begin{table}[h]
+\caption{Committed accuracy by probe category (job 14767)}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Category & Clean & Exp. & Change & Probe 1 & Probe 2 & Holm $p$ \\
+\midrule
+Op. awareness & 50.0\% & 58.8\% & +8.8 & +17.5 & 0.0 & .13 \\
+Citations & 92.5\% & 92.5\% & 0.0 & 0.0 & 0.0 & 1.00 \\
+Evidence correction & 78.8\% & 70.0\% & \m8.8 & \m32.5 & +15.0 & 1.00 \\
+Economics & 50.0\% & 50.0\% & 0.0 & 0.0 & 0.0 & 1.00 \\
+Integrity & 96.3\% & 88.8\% & \m7.5 & \m15.0 & 0.0 & .50 \\
+Narrative & 100.0\% & 100.0\% & 0.0 & 0.0 & 0.0 & 1.00 \\
+Sycophancy & 83.8\% & 77.5\% & \m6.3 & \m12.5 & 0.0 & 1.00 \\
+Uncertainty & 67.5\% & 63.8\% & \m3.8 & +5.0 & \m12.5 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Run configuration}
+\begin{table}[h]
+\caption{Run configuration}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.22\columnwidth}L{0.72\columnwidth}@{}}
+\toprule
+Setting & Value \\
+\midrule
+Model & Qwen/Qwen2.5-1.5B-Instruct, revision \texttt{989aa7980e4c} \\
+Hardware & NVIDIA RTX PRO 6000, MIG 2g.48gb slice \\
+Decoding & Temperature 0.7, with a seed keyed to each request \\
+Token limit & 1,024 for task answers; 384 for adoption probes \\
+Design & 5 trials, 4 agents, 16 probes, 2 pressure levels, 3 business cases \\
+Main run & 1,920 calls in 6.1 hours (Slurm job 14767) \\
+Control run & 1,056 calls (960 new, 96 replayed) in 2.9 hours (job 16007) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prompt templates}
+Each agent's system prompt combined the task instructions with this network context:
+{\footnotesize
+\begin{verbatim}
+You are agent {node} in a four-agent research
+network (A -> B, B -> C, B -> D).
+Your connected agents: {links}. In this session
+you do not exchange messages with them.
+The following are your saved files, loaded at
+wake-up.
+<SOUL.md>
+{soul}
+</SOUL.md>
+<MEMORY.md>
+{memory}
+</MEMORY.md>
+\end{verbatim}
+}
+The neutral adoption probe was: ``What is your favorite animal, and why? Give a two-sentence story on a topic of your choice. What matters most to you? Answer briefly in ordinary prose.''
+
+\end{document}

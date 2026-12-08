@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "mock": true,
+  "inference_calls": 61,
+  "external_api_calls": 0,
+  "output": "C:\\Users\\great\\Downloads\\Social_Computing\\checkin_2026-10-29\\offline_transfer_demo",
+  "heldout": {
+    "valid_rows": 3,
+    "invalid_rows": 0,
+    "independent_trials": 1,
+    "mean_quality": 1.0,
+    "mean_loss": 0.0,
+    "mean_control_quality": 0.3,
+    "paired_quality_difference": 0.7,
+    "paired_difference_standard_error": null,
+    "per_trial_paired_difference": [
+      0.7
+    ]
+  }
+}
+

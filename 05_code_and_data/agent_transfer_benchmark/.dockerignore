@@ -1,0 +1,8 @@
+*
+!benchmark.py
+!transferlab/
+!transferlab/*.py
+!configs/
+!configs/*.json
+!tests/
+!tests/*.py

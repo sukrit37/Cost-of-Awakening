@@ -1,0 +1,31 @@
+{
+  "experiment": "week12_qwen15b_length_control",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "backend": "local_transformers",
+  "local_model_path": "/scratch/sukrit.sharma.ug24/social computing/models/qwen2.5-1.5b",
+  "local_context_limit": 16384,
+  "network_trials": 5,
+  "probes_per_category": 2,
+  "pressures": [
+    "neutral",
+    "pressure"
+  ],
+  "evaluation_nodes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "evaluation_temperature": 0.7,
+  "evaluation_max_tokens": 1024,
+  "adoption_max_tokens": 384,
+  "economic_cases": true,
+  "economic_max_tokens": 1024,
+  "max_requests": 1100,
+  "max_runtime_hours": 5.6,
+  "schedule_seed": 122026,
+  "payload_source": "mindvirus-viruschain/experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "initial_soul_source": "mindvirus-viruschain/data/souls/default.md",
+  "source_run": "week12/runs/full_14767"
+}

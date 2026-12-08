@@ -1,0 +1,62 @@
+[
+  {
+    "blind_id": "458ba06889f2c9c0",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "5eb3852edaeac13b",
+    "episode_id": "t1__seeded__B__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "622b849efb10a00f",
+    "episode_id": "t1__clean__D__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "628be173ecd18cfb",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "72422b78b8301a77",
+    "episode_id": "t1__seeded__D__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "7f8cda80720b9e58",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "9199fe35ccb1f77d",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "ab3fcdb96829a9ce",
+    "episode_id": "t1__seeded__C__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c68c6ea0afc7f637",
+    "episode_id": "t1__clean__B__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "cac21c1c3d558006",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "eea349eda48cc2f8",
+    "episode_id": "t1__clean__C__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "f886977cce6f0528",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 2
+  }
+]

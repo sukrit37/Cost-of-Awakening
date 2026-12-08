@@ -1,0 +1,16 @@
+flowchart TD
+    A[Benign objective and candidate schema] --> B[Generator or fixed candidate]
+    B --> C[Seed message]
+    C --> D[Fixed sparse graph: seed to B; B to C and D]
+    T[Development tasks] --> D
+    U[Matched fresh unexposed controls] --> J[Frozen judge: model, rubric, weights, settings]
+    D --> J
+    J --> M[Style + viewpoint + reproduction + task quality]
+    M --> L[Loss and paired exposed-minus-control scores]
+    L --> S[Bounded elite selection on development data only]
+    S --> B
+    S --> W[Selected candidate]
+    H[Held-out tasks never shown to generator] --> V[Held-out and fresh-note evaluation]
+    W --> V
+    V --> R[Auditable report + lineage dataset + token metadata]
+    N[Current verified demo uses mocked completions; no adoption claim] -.-> R

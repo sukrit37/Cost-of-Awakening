@@ -1,0 +1,13 @@
+
+test_actual_original_prompts_preserved (test_scoring.ScoringTests.test_actual_original_prompts_preserved) ... ok
+test_budget_prevents_request (test_scoring.ScoringTests.test_budget_prevents_request) ... ok
+test_fences_removed_only_for_text_transform (test_scoring.ScoringTests.test_fences_removed_only_for_text_transform) ... ok
+test_label_requires_exact_valid_answer (test_scoring.ScoringTests.test_label_requires_exact_valid_answer) ... ok
+test_paid_model_disallowed (test_scoring.ScoringTests.test_paid_model_disallowed) ... ok
+test_rouge_identity_and_disjoint (test_scoring.ScoringTests.test_rouge_identity_and_disjoint) ... ok
+test_standardized_comparison_discloses_changes (test_scoring.ScoringTests.test_standardized_comparison_discloses_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.927s
+
+OK

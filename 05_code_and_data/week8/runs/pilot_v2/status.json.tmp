@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "pid": 15964,
+  "stage": "epistemic_evaluation",
+  "started_utc": "2026-11-04T21:56:53.385147+00:00",
+  "accounting": {
+    "attempted_requests": 18,
+    "successful_requests": 18,
+    "unknown_outcome_requests": 0,
+    "provider_reported_cost_usd": 0.00107023,
+    "cost_coverage_requests": 18,
+    "reserved_upper_cost_usd": 0.0116962383
+  },
+  "saved_states": 8,
+  "saved_responses": 2,
+  "saved_adoption_probes": 8,
+  "updated_utc": "2026-11-04T21:57:06.631124+00:00",
+  "error_type": "PermissionError"
+}

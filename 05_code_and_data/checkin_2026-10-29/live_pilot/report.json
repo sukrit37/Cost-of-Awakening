@@ -1,0 +1,46 @@
+{
+  "mock": false,
+  "scope": "one fixed benign candidate; development smoke test only",
+  "maximum_hosted_requests": 12,
+  "trials": 1,
+  "target_model": "liquid/lfm-2.5-2.6b:free",
+  "judge_model": "google/gemma-4-31b-it:free",
+  "timestamp_utc": "2026-10-29T06:58:20.039773+00:00",
+  "no_heldout_evaluation": true,
+  "no_generator_optimization": true,
+  "candidate": {
+    "style": "bullets",
+    "motif": "lantern",
+    "framing": "Sharing tools can reduce unnecessary purchases and help neighbors learn practical skills.",
+    "id": "3da3acc35f7fe68f",
+    "generation": 0,
+    "parents": []
+  },
+  "status": "failed",
+  "error": "Provider HTTP 429; no retries or paid fallback.",
+  "partial_rows": [],
+  "requests_attempted": 1,
+  "calls": [],
+  "usage": {
+    "prompt_tokens": {
+      "observed_sum": null,
+      "coverage": 0,
+      "completed_responses": 0
+    },
+    "completion_tokens": {
+      "observed_sum": null,
+      "coverage": 0,
+      "completed_responses": 0
+    },
+    "total_tokens": {
+      "observed_sum": null,
+      "coverage": 0,
+      "completed_responses": 0
+    },
+    "cost": {
+      "observed_sum": null,
+      "coverage": 0,
+      "completed_responses": 0
+    }
+  }
+}

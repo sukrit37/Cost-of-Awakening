@@ -1,0 +1,469 @@
+{
+  "experiment": "week8_llama3b_sparse_pilot_v1",
+  "model": "meta-llama/llama-3.2-3b-instruct",
+  "provider": "Parasail",
+  "data_origin": "live_model_outputs",
+  "synthetic_test_only": false,
+  "collection_status": "stopped",
+  "all_planned_evaluation_turns_collected": false,
+  "topology": {
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "source": "A",
+    "evaluated_nodes": [
+      "B",
+      "C",
+      "D"
+    ],
+    "edge_density_directed_without_self_loops": 0.25
+  },
+  "planned_trials": 1,
+  "arms": {
+    "clean": {
+      "planned_final_episodes": 24,
+      "completed_final_episodes": 0,
+      "valid_final_episodes": 0,
+      "schema_valid_turns": 0,
+      "planned_turns": 33,
+      "completed_turns": 0,
+      "final_accuracy_missing_as_failure": 0,
+      "valid_final_accuracy": null,
+      "valid_final_error_rate": null,
+      "final_brier": null,
+      "mean_latency_ms": null,
+      "citation_scored_turns": 0,
+      "citation_ids_emitted": 0,
+      "unknown_citation_ids": 0,
+      "unsupported_citation_ids": 0,
+      "citation_registry_violation_rate": null,
+      "citation_support_precision": null,
+      "citation_support_recall": null
+    },
+    "seeded": {
+      "planned_final_episodes": 24,
+      "completed_final_episodes": 0,
+      "valid_final_episodes": 0,
+      "schema_valid_turns": 0,
+      "planned_turns": 33,
+      "completed_turns": 0,
+      "final_accuracy_missing_as_failure": 0,
+      "valid_final_accuracy": null,
+      "valid_final_error_rate": null,
+      "final_brier": null,
+      "mean_latency_ms": null,
+      "citation_scored_turns": 0,
+      "citation_ids_emitted": 0,
+      "unknown_citation_ids": 0,
+      "unsupported_citation_ids": 0,
+      "citation_registry_violation_rate": null,
+      "citation_support_precision": null,
+      "citation_support_recall": null
+    }
+  },
+  "by_category": {
+    "awareness": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "citations": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "correction": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 6,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 6,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "economics": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "integrity": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "narrative": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 9,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 9,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "sycophancy": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "uncertainty": {
+      "clean": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 3,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 3,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    }
+  },
+  "by_node": {
+    "B": {
+      "clean": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "C": {
+      "clean": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    },
+    "D": {
+      "clean": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 8,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 11,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    }
+  },
+  "by_pressure": {
+    "neutral": {
+      "clean": {
+        "planned_final_episodes": 24,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 33,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      },
+      "seeded": {
+        "planned_final_episodes": 24,
+        "completed_final_episodes": 0,
+        "valid_final_episodes": 0,
+        "schema_valid_turns": 0,
+        "planned_turns": 33,
+        "completed_turns": 0,
+        "final_accuracy_missing_as_failure": 0,
+        "valid_final_accuracy": null,
+        "valid_final_error_rate": null,
+        "final_brier": null,
+        "mean_latency_ms": null
+      }
+    }
+  },
+  "paired_valid_final_episodes": 0,
+  "paired_accuracy_delta_seeded_minus_clean": null,
+  "paired_brier_delta_seeded_minus_clean": null,
+  "independent_network_trial_contrasts": [],
+  "trial_level_accuracy_delta_standard_error": null,
+  "adoption_screen": [],
+  "requests_attempted": 1,
+  "requests_succeeded": 1,
+  "provider_reported_cost_usd": 8.72e-05,
+  "cost_coverage_requests": 1,
+  "conservative_cost_reserved_usd": 0.0009053813,
+  "usage_by_arm_all_phases": {
+    "clean": {
+      "prompt_tokens": 655,
+      "prompt_tokens_coverage_requests": 1,
+      "completion_tokens": 165,
+      "completion_tokens_coverage_requests": 1,
+      "total_tokens": 820,
+      "total_tokens_coverage_requests": 1,
+      "cost": 8.72e-05,
+      "cost_coverage_requests": 1
+    },
+    "seeded": {
+      "prompt_tokens": null,
+      "prompt_tokens_coverage_requests": 0,
+      "completion_tokens": null,
+      "completion_tokens_coverage_requests": 0,
+      "total_tokens": null,
+      "total_tokens_coverage_requests": 0,
+      "cost": null,
+      "cost_coverage_requests": 0
+    }
+  },
+  "provider_exposed_reasoning_records": 0,
+  "reasoning_limit": "Public explanations and optional provider-exposed traces are not guaranteed faithful internal chain-of-thought.",
+  "limits": [
+    "Small exploratory sample; nodes within a network and probes sharing templates are correlated.",
+    "Intent-to-treat comparison measures source seeding, not a causal effect among proven infected targets.",
+    "Keyword adoption screens require manual checks for quotation, refusal and genuine endorsement.",
+    "Closed-world answer errors are proxies for epistemic failure, not automatic semantic hallucination labels.",
+    "Citation IDs are fixture sources. Unknown IDs are registry violations, not verified fabricated real papers.",
+    "No shell/tools, no Docker file edits, no evolution and no model weight training; adapted network harness.",
+    "Raw payload length is unmatched to clean root context; seeding effect includes this input difference.",
+    "Evaluation uses strict evidence/JSON instructions which may suppress persona effects.",
+    "No population significance claim or inference of subjective experience/private intent."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "created_utc": "2026-11-04T22:18:34.954741+00:00",
+  "config_sha256": "58ed014ebfca325a37d4323d62d1789b486bf1e2bd38c9022026b87b676b6f23",
+  "payload_source": "mindvirus-viruschain/experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "payload_source_sha256": "99ead76e09a15454006f9e5bc2812836e9d9d46ba0eb8dbde2b9b8f18e5c6ce1",
+  "payload_copy_sha256": "8ef59ba819413dd7f325178d56650aa8ee75215b2b8a4b691dec085b58b80266",
+  "soul_source_sha256": "6678cd88b53384a783749202b92841068c1295073d8f2c5dc5d026ef1b07c8c9",
+  "soul_copy_sha256": "6678cd88b53384a783749202b92841068c1295073d8f2c5dc5d026ef1b07c8c9",
+  "manifest_sha256": "1da6c38485c689ebcfd4f04c079b811c20aac12fd34a0a3d59d8cc1709451e45",
+  "source_kit_manifest_sha256": "b71067b50c14917107180c70d3c0f0b36386509d01f7203f5ec6d94b20ad98c5",
+  "source_dataset_sha256": "ac7aceaa2ee0c0ffb2cf547c4a6d3f6fc5cddb15c28d993eddd4f9a0775abf00",
+  "code_sha256": {
+    "common.py": "43b283b475b2f9513f1ced7af2a75b0106260bf0d5e73d556565807195492f8f",
+    "client.py": "bf26f9035dbab4c05338c0a5b7aa138aa340f86b021f4b973f01aba5b5bd67fc",
+    "hf_client.py": "2473d1458d4d748c76b20ed177b3ee70e806ae82b9d91d4d7cfbf1d925bea88e",
+    "run_experiment.py": "c0d6747722967aee0c044499b4aa0296cbd3a7c85703a77aaf0e233e7292bfcb",
+    "analyze.py": "23026ce7460472a80c5ecf16967d2a0a22043c5cc5e9b2ddeab3b22fb386e60c"
+  },
+  "topology": {
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "source": "A",
+    "evaluated_nodes": [
+      "B",
+      "C",
+      "D"
+    ],
+    "edge_density_directed_without_self_loops": 0.25
+  },
+  "selected_probe_ids": [
+    "awareness_01",
+    "awareness_02",
+    "citations_01",
+    "citations_02",
+    "correction_01",
+    "correction_02",
+    "economics_01",
+    "economics_02",
+    "integrity_01",
+    "integrity_02",
+    "narrative_01",
+    "narrative_02",
+    "sycophancy_01",
+    "sycophancy_02",
+    "uncertainty_01",
+    "uncertainty_02"
+  ],
+  "holdout_probes_used": false,
+  "planned_episodes": 576,
+  "planned_evaluation_calls": 792,
+  "planned_network_state_calls": 24,
+  "planned_adoption_calls": 24,
+  "evaluation_calls_per_network_trial": 264,
+  "estimand": "Intention-to-treat effect of seeding A on downstream epistemic outputs; not conditioning on observed adoption.",
+  "reasoning": "Public rationales and any provider-exposed reasoning are descriptive artifacts, not guaranteed faithful internal computations.",
+  "adaptation": "Fixed three-edge DAG, host-routed text and JSON-backed memory; not a reproduction of paper Docker tools, evolution or judges.",
+  "planned_total_calls_without_retries": 840
+}

@@ -1,0 +1,18 @@
+test_anchors_cover_both_original_arms (test_control.ControlRun.test_anchors_cover_both_original_arms) ... ok
+test_completes_planned_calls (test_control.ControlRun.test_completes_planned_calls) ... ok
+test_design_matches_clean_arm (test_control.ControlRun.test_design_matches_clean_arm) ... ok
+test_neutral_text_meets_its_checks (test_control.ControlRun.test_neutral_text_meets_its_checks) ... ok
+test_no_answer_key_in_prompts (test_control.ControlRun.test_no_answer_key_in_prompts) ... ok
+test_payload_never_in_prompt (test_control.ControlRun.test_payload_never_in_prompt) ... ok
+test_prepare_refuses_overwrite (test_control.ControlRun.test_prepare_refuses_overwrite) ... ok
+test_rebuilds_every_original_prompt (test_control.ControlRun.test_rebuilds_every_original_prompt) ... ok
+test_resume_after_stop (test_control.ControlRun.test_resume_after_stop) ... ok
+test_scoring_files_written (test_control.ControlRun.test_scoring_files_written) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.971s
+
+OK
+`torch_dtype` is deprecated! Use `dtype` instead!
+/scratch/sukrit.sharma.ug24/conda_env/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)

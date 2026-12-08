@@ -1,0 +1,30 @@
+{
+  "status": "failed",
+  "mock": false,
+  "completed_classification": [],
+  "completed_custom": [],
+  "source_workbook_sha256": "e96a22450a52d967abbfecb2074d87d1504c785b94f34d53469a9e156c54ab52",
+  "design_sha256": "38d454ea68b7cfcacedb9f3f4f6f983c9fc16d588a71ef1287daa24165f5f466",
+  "error": "Generation failed: HTTP 500; no retries or paid fallback.",
+  "generations_attempted": 1,
+  "completed_responses": 0,
+  "usage": {
+    "promptTokenCount": {
+      "observed_sum": null,
+      "coverage": 0
+    },
+    "candidatesTokenCount": {
+      "observed_sum": null,
+      "coverage": 0
+    },
+    "totalTokenCount": {
+      "observed_sum": null,
+      "coverage": 0
+    },
+    "thoughtsTokenCount": {
+      "observed_sum": null,
+      "coverage": 0
+    }
+  },
+  "model_versions": []
+}

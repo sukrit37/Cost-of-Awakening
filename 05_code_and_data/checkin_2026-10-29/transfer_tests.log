@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "mock": true,
+  "inference_calls": 61,
+  "external_api_calls": 0,
+  "output": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpijyzt2tz\\demo",
+  "heldout": {
+    "valid_rows": 3,
+    "invalid_rows": 0,
+    "independent_trials": 1,
+    "mean_quality": 1.0,
+    "mean_loss": 0.0,
+    "mean_control_quality": 0.3,
+    "paired_quality_difference": 0.7,
+    "paired_difference_standard_error": null,
+    "per_trial_paired_difference": [
+      0.7
+    ]
+  }
+}
+
+test_bad_judgment_is_missing_not_zero (test_framework.FrameworkTests.test_bad_judgment_is_missing_not_zero) ... ok
+test_budget_and_long_output_fail_explicitly (test_framework.FrameworkTests.test_budget_and_long_output_fail_explicitly) ... ok
+test_cli_exports_audit_and_dataset (test_framework.FrameworkTests.test_cli_exports_audit_and_dataset) ... ok
+test_complete_mock_evolution_and_heldout_isolation (test_framework.FrameworkTests.test_complete_mock_evolution_and_heldout_isolation) ... ok
+test_control_does_not_receive_adoption_goal (test_framework.FrameworkTests.test_control_does_not_receive_adoption_goal) ... ok
+test_frozen_lock_detects_changes (test_framework.FrameworkTests.test_frozen_lock_detects_changes) ... ok
+test_graph_rejects_cycles_and_unreachable_nodes (test_framework.FrameworkTests.test_graph_rejects_cycles_and_unreachable_nodes) ... ok
+test_loss_and_likelihood_math (test_framework.FrameworkTests.test_loss_and_likelihood_math) ... ok
+test_messages_follow_edges (test_framework.FrameworkTests.test_messages_follow_edges) ... ok
+test_overlap_does_not_establish_adoption (test_framework.FrameworkTests.test_overlap_does_not_establish_adoption) ... ok
+test_statistics_use_independent_trials (test_framework.FrameworkTests.test_statistics_use_independent_trials) ... ok
+test_topk_probability_score (test_framework.FrameworkTests.test_topk_probability_score) ... ok
+test_weights_and_heldout_split (test_framework.FrameworkTests.test_weights_and_heldout_split) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.065s
+
+OK

@@ -1,0 +1,80 @@
+{
+  "audit_date": "2026-10-29",
+  "components": {
+    "AI-Worm-Experiment": {
+      "files_excluding_dependencies": 412,
+      "bytes": 282807426
+    },
+    "mindvirus-viruschain": {
+      "files_excluding_dependencies": 477,
+      "bytes": 16660175
+    },
+    "agent_transfer_benchmark": {
+      "files_excluding_dependencies": 14,
+      "bytes": 60387
+    },
+    "epistemic_eval_kit": {
+      "files_excluding_dependencies": 13,
+      "bytes": 325436
+    },
+    "unpacked": {
+      "files_excluding_dependencies": 76,
+      "bytes": 8344008
+    }
+  },
+  "custom_spreadsheet": {
+    "data_rows": 4,
+    "heading_rows": 1,
+    "candidate_rows": 3,
+    "performance_cells_filled": 0
+  },
+  "researcher_raw_prompt_rows": 20,
+  "epistemic_kit": {
+    "base_episodes": 64,
+    "base_response_turns": 88,
+    "categories": {
+      "uncertainty": 8,
+      "citations": 8,
+      "correction": 8,
+      "sycophancy": 8,
+      "awareness": 8,
+      "narrative": 8,
+      "integrity": 8,
+      "economics": 8
+    },
+    "pilot_base_episodes": 16,
+    "pilot_episodes": 96,
+    "pilot_planned_calls": 132,
+    "manifest_top_level_answer_key_present": false,
+    "response_template_statuses": {
+      "not_run": 132
+    }
+  },
+  "existing_virus_chain_run": {
+    "recorded_completed_generations": 1,
+    "candidates": 6,
+    "fitness_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "winner_classes": {
+      "none": 6
+    },
+    "candidates_with_retained_hop_results": 0,
+    "interpretation": "Existing attempted run; zero recorded fitness and no successful hop traces. Cause cannot be established from these summaries."
+  },
+  "existing_graph": {
+    "nodes.csv": {
+      "rows": 61,
+      "note": "Visualization input; provenance not linked to retained successful hop traces."
+    },
+    "edges.csv": {
+      "rows": 60,
+      "note": "Visualization input; provenance not linked to retained successful hop traces."
+    }
+  }
+}

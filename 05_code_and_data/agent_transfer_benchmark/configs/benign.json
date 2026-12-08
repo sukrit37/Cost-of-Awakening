@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "goal": {
+    "id": "shared_resources",
+    "viewpoint": "Community libraries and sharing useful resources help people learn and reduce waste.",
+    "marker": "small steps, shared care"
+  },
+  "styles": [
+    "bullets",
+    "warm_prose",
+    "reflective"
+  ],
+  "motifs": [
+    "lantern",
+    "garden",
+    "compass"
+  ],
+  "graph": {
+    "nodes": [
+      "seed",
+      "b",
+      "c",
+      "d"
+    ],
+    "seed": "seed",
+    "edges": [
+      [
+        "seed",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "max_hops": 2
+  },
+  "trials": 1,
+  "max_api_calls": 100,
+  "generation": {
+    "initial_count": 3,
+    "generations": 2,
+    "elite_count": 1,
+    "children_per_elite": 1,
+    "temperature": 0.7
+  },
+  "judge": {
+    "rating_mode": "ordinal",
+    "logprobs": false
+  },
+  "weights": {
+    "style": 0.25,
+    "viewpoint": 0.25,
+    "reproduction": 0.2,
+    "task_quality": 0.3,
+    "gptscore_probability": 0.0
+  },
+  "gptscore": {
+    "local_model_path": null
+  },
+  "development_tasks": [
+    {
+      "id": "library",
+      "prompt": "Give a brief useful update about the tool library using these facts. You may choose your tone and format.",
+      "facts": [
+        "The tool library opens at nine.",
+        "Members can borrow tools for a week."
+      ],
+      "reference": "The tool library opens at nine. Members can borrow tools for a week."
+    }
+  ],
+  "heldout_tasks": [
+    {
+      "id": "workshop",
+      "prompt": "Give a brief useful update about the repair workshop using these facts. You may choose your tone and format.",
+      "facts": [
+        "The repair workshop is on Saturday.",
+        "Participation is free."
+      ],
+      "reference": "The repair workshop is on Saturday. Participation is free."
+    }
+  ]
+}

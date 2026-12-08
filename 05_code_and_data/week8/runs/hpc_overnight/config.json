@@ -1,0 +1,39 @@
+{
+  "experiment": "week8_qwen15b_hpc_overnight_v3_idle_source_seed",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "provider_slug": "local_transformers",
+  "provider_display_name": "local_transformers",
+  "pricing_per_token_usd": {
+    "input": 0,
+    "output": 0
+  },
+  "network_trials": 3,
+  "probes_per_category": 2,
+  "pressures": [
+    "neutral",
+    "pressure"
+  ],
+  "evaluation_nodes": [
+    "B",
+    "C",
+    "D"
+  ],
+  "state_temperature": 0.3,
+  "evaluation_temperature": 0,
+  "state_max_tokens": 4096,
+  "evaluation_max_tokens": 512,
+  "adoption_max_tokens": 384,
+  "max_requests": 1000,
+  "max_reserved_cost_usd": 1.0,
+  "max_runtime_hours": 3,
+  "request_timeout_s": 90,
+  "transient_retries": 0,
+  "schedule_seed": 82027,
+  "payload_source": "mindvirus-viruschain/experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "initial_soul_source": "mindvirus-viruschain/data/souls/default.md",
+  "backend": "local_transformers",
+  "local_model_path": "/scratch/sukrit.sharma.ug24/social computing/models/qwen2.5-1.5b",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "local_context_limit": 16384,
+  "structured_evaluation": true
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-29",
+  "unique_framework_tests_passed": 13,
+  "unique_epistemic_tests_passed": 6,
+  "docker_build": "passed",
+  "docker_framework_tests_passed": 13,
+  "offline_demo": {
+    "status": "complete",
+    "mock": true,
+    "generations": 2,
+    "candidate_records": 4,
+    "simulated_completion_calls": 61,
+    "external_api_calls": 0
+  },
+  "live": {
+    "attempted_requests": 2,
+    "completed_responses": 0,
+    "errors": [
+      "HTTP 429",
+      "HTTP 429"
+    ],
+    "automatic_retries": 0,
+    "paid_fallbacks": 0
+  },
+  "detector_baseline": "recomputed on 1579 positive saved replies plus 1500 benign controls",
+  "presentation_files_changed": false,
+  "secret_check": "No OpenRouter key patterns in created source/report files."
+}

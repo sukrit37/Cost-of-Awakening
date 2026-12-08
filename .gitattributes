@@ -1,0 +1,2 @@
+# Store every file byte-for-byte (the protocol locks hash the raw logs)
+* -text

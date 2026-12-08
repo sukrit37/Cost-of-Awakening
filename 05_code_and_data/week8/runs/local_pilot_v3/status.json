@@ -1,0 +1,19 @@
+{
+  "status": "stopped",
+  "pid": 18336,
+  "stage": "epistemic_evaluation",
+  "started_utc": "2026-11-04T22:07:39.010930+00:00",
+  "accounting": {
+    "attempted_requests": 30,
+    "successful_requests": 28,
+    "unknown_outcome_requests": 0,
+    "provider_reported_cost_usd": 0.00163569,
+    "cost_coverage_requests": 29,
+    "reserved_upper_cost_usd": 0.017289635999999997
+  },
+  "saved_states": 8,
+  "saved_responses": 12,
+  "saved_adoption_probes": 8,
+  "updated_utc": "2026-11-04T22:08:09.274992+00:00",
+  "stop_reason": "Provider request failed; inspect requests.jsonl. No model fallback occurred."
+}

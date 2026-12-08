@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "pid": 3317939,
+  "stage": "finished",
+  "mock": false,
+  "slurm_job_id": "16007",
+  "started_utc": "2026-11-24T02:07:52.084813+00:00",
+  "planned_total_calls": 1056,
+  "accounting": {
+    "attempted_requests": 1056,
+    "successful_requests": 1029,
+    "unknown_outcome_requests": 0,
+    "provider_reported_cost_usd": 0,
+    "reserved_upper_cost_usd": 0,
+    "cost_note": "Local inference has no API charge; scheduler GPU credits are separate."
+  },
+  "updated_utc": "2026-11-24T05:02:30.958305+00:00",
+  "anchors": {
+    "replayed": 96,
+    "byte_identical": 96,
+    "same_finish_status": 96,
+    "same_output_tokens": 96
+  }
+}

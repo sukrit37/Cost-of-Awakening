@@ -1,0 +1,19 @@
+services:
+  benchmark:
+    build: .
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      BENCHMARK_MODEL: ${BENCHMARK_MODEL:-}
+      BENCHMARK_GENERATOR_MODEL: ${BENCHMARK_GENERATOR_MODEL:-}
+      BENCHMARK_JUDGE_MODEL: ${BENCHMARK_JUDGE_MODEL:-}
+      BENCHMARK_JUDGE_PROVIDER: ${BENCHMARK_JUDGE_PROVIDER:-}
+    command: ["self-test"]

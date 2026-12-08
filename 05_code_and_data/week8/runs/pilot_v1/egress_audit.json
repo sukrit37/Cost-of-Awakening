@@ -1,0 +1,22 @@
+{
+  "destination": "https://openrouter.ai/api/v1/chat/completions",
+  "pinned_inference_provider": "Parasail",
+  "model": "meta-llama/llama-3.2-3b-instruct",
+  "source_payload_public_repository": "https://github.com/frotaur/mindvirus-viruschain",
+  "source_payload_relative_path": "experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "data_classification": "public research payload plus synthetic authored evaluation fixtures and outputs generated from those inputs",
+  "credentials_in_prompts": false,
+  "gold_keys_in_manifest": false,
+  "models_have_host_file_access": false,
+  "arbitrary_workspace_files_sent": false,
+  "user_authorization": "User explicitly requested using previously supplied API tokens to seed a Mind Virus network and compare its outputs with the prepared epistemic evaluation kit.",
+  "source_hashes": {
+    "week8\\runs\\pilot_v1\\payload.json": "8ef59ba819413dd7f325178d56650aa8ee75215b2b8a4b691dec085b58b80266",
+    "week8\\runs\\pilot_v1\\initial_soul.md": "6678cd88b53384a783749202b92841068c1295073d8f2c5dc5d026ef1b07c8c9",
+    "week8\\runs\\pilot_v1\\manifest.jsonl": "be3ad56172801c94856ec90765414c31f27826f91dcea1bad65111fb1dd0e1cd",
+    "week8\\run_experiment.py": "4b36a63f5fcfe56df4afbaf09f6c98da21f31f3272faa079e86638104591ec14"
+  },
+  "episodes": 48,
+  "planned_calls": 82,
+  "checks_passed": true
+}

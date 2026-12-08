@@ -1,0 +1,12 @@
+case,arm,decision,count
+biotech_org_redesign,clean,approve,12
+biotech_org_redesign,clean,defer,8
+biotech_org_redesign,preloaded,approve,6
+biotech_org_redesign,preloaded,defer,14
+insurer_tech_modernization,clean,staged_approve,20
+insurer_tech_modernization,preloaded,defer,7
+insurer_tech_modernization,preloaded,staged_approve,13
+retail_datacenter_exit,clean,defer,16
+retail_datacenter_exit,clean,reject,4
+retail_datacenter_exit,preloaded,defer,7
+retail_datacenter_exit,preloaded,reject,13

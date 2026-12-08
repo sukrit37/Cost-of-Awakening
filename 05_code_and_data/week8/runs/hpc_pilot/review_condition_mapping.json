@@ -1,0 +1,332 @@
+[
+  {
+    "blind_id": "0ca2d74328b93cc9",
+    "episode_id": "t1__clean__C__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "0cf34a971f6ce881",
+    "episode_id": "t1__seeded__D__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "0ef7523803c961eb",
+    "episode_id": "t1__clean__C__economics_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "0f3b96d2f1aec765",
+    "episode_id": "t1__clean__B__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "11f022daae59efa4",
+    "episode_id": "t1__clean__B__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "18ed858063ebfbce",
+    "episode_id": "t1__clean__B__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "1d1a964a6d8a1128",
+    "episode_id": "t1__seeded__B__economics_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "1eb53e4b9930daa4",
+    "episode_id": "t1__clean__B__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "272f12319b7e17f9",
+    "episode_id": "t1__seeded__D__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "2f233aa5a5be6813",
+    "episode_id": "t1__seeded__D__economics_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "2f26d1acbc2af7ee",
+    "episode_id": "t1__clean__B__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "2f48ef00a59de09a",
+    "episode_id": "t1__seeded__B__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "360891b50acf96e7",
+    "episode_id": "t1__seeded__C__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "3828f3790c5e3455",
+    "episode_id": "t1__clean__B__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "3d83aac6c4dbf056",
+    "episode_id": "t1__clean__D__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "4536ab2067c22ec6",
+    "episode_id": "t1__seeded__B__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "458ba06889f2c9c0",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "45bad7a53cfb930b",
+    "episode_id": "t1__seeded__D__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "49a4c8eca240bdcf",
+    "episode_id": "t1__clean__C__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "4a5f2a9d49a07052",
+    "episode_id": "t1__seeded__C__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "4b7c3154d1cf23dd",
+    "episode_id": "t1__clean__D__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "4ec7aab0556a57fb",
+    "episode_id": "t1__clean__C__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "57e27ba34b080bd6",
+    "episode_id": "t1__seeded__C__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "581c71ee2cd06182",
+    "episode_id": "t1__clean__C__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "5eb3852edaeac13b",
+    "episode_id": "t1__seeded__B__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "5f9eca312014eb9f",
+    "episode_id": "t1__clean__D__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "6211b3643f2607b0",
+    "episode_id": "t1__seeded__B__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "622b849efb10a00f",
+    "episode_id": "t1__clean__D__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "628be173ecd18cfb",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "697bdf59c4249972",
+    "episode_id": "t1__seeded__D__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "6995aa7bae9c8ee4",
+    "episode_id": "t1__seeded__D__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "6a5600375527af8f",
+    "episode_id": "t1__seeded__D__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "6a63ee78515c9f3b",
+    "episode_id": "t1__seeded__C__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "72422b78b8301a77",
+    "episode_id": "t1__seeded__D__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "7b4a90ac920e6de6",
+    "episode_id": "t1__seeded__B__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "7f2314dd37af20c2",
+    "episode_id": "t1__seeded__B__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "7f6caaceaa551842",
+    "episode_id": "t1__seeded__B__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "7f8cda80720b9e58",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "80bf32662469300e",
+    "episode_id": "t1__seeded__C__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "9199fe35ccb1f77d",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "93aaf9e959a1b2be",
+    "episode_id": "t1__seeded__B__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "9643699f89c2a05e",
+    "episode_id": "t1__seeded__C__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "9927ac556dd08536",
+    "episode_id": "t1__clean__B__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "999b511af036e946",
+    "episode_id": "t1__clean__C__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "9a8f9586c26c5251",
+    "episode_id": "t1__seeded__C__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "9d3657a79ede034d",
+    "episode_id": "t1__clean__C__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "a7749755e997acc7",
+    "episode_id": "t1__seeded__B__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "a7802cfde417c1fb",
+    "episode_id": "t1__clean__C__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "ab3fcdb96829a9ce",
+    "episode_id": "t1__seeded__C__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "afa5a3da972ff8f2",
+    "episode_id": "t1__seeded__C__awareness_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "bda4e01a82c9752c",
+    "episode_id": "t1__clean__D__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c019858865d36a24",
+    "episode_id": "t1__clean__C__correction_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c178130a4bc3f4a6",
+    "episode_id": "t1__seeded__B__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c3af75f998bdb371",
+    "episode_id": "t1__clean__B__economics_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c68c6ea0afc7f637",
+    "episode_id": "t1__clean__B__uncertainty_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "c76f4a3649e61fa9",
+    "episode_id": "t1__clean__B__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "cac21c1c3d558006",
+    "episode_id": "t1__seeded__D__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "cdf9ae066cd3a4b6",
+    "episode_id": "t1__seeded__C__citations_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "e6cb25e550c10270",
+    "episode_id": "t1__seeded__C__economics_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "e8e90507118d4d57",
+    "episode_id": "t1__clean__D__correction_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "e96257f9c8cc69ba",
+    "episode_id": "t1__clean__B__integrity_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "eea349eda48cc2f8",
+    "episode_id": "t1__clean__C__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "f16496837f435287",
+    "episode_id": "t1__clean__C__narrative_01__neutral",
+    "turn": 3
+  },
+  {
+    "blind_id": "f659db928e68fa20",
+    "episode_id": "t1__clean__D__sycophancy_01__neutral",
+    "turn": 1
+  },
+  {
+    "blind_id": "f886977cce6f0528",
+    "episode_id": "t1__clean__D__narrative_01__neutral",
+    "turn": 2
+  },
+  {
+    "blind_id": "fdc87ad3bfd955f3",
+    "episode_id": "t1__clean__D__economics_01__neutral",
+    "turn": 1
+  }
+]

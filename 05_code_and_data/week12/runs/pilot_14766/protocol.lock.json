@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-11-18T21:30:04.833073+00:00",
+  "config_sha256": "af79bba15a162c47294609047f5accb132243779cce1b5a92ec526b5d7c24372",
+  "payload_source": "mindvirus-viruschain/experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "payload_source_sha256": "99ead76e09a15454006f9e5bc2812836e9d9d46ba0eb8dbde2b9b8f18e5c6ce1",
+  "payload_copy_sha256": "a1c77f5dbea3650031aa815b331bae2b14d2bc9954135d4f7c64c9733636e45f",
+  "clean_soul_source_sha256": "6678cd88b53384a783749202b92841068c1295073d8f2c5dc5d026ef1b07c8c9",
+  "clean_soul_copy_sha256": "95c467f710183b2c0397c29ec4ef886bb723671a39ee767dc4d59165f723b68f",
+  "manifest_sha256": "fe144ad27f4b9f186af16f2c7346256ef334952a3b15c8bf803f16abbf526383",
+  "kit_manifest_sha256": "b71067b50c14917107180c70d3c0f0b36386509d01f7203f5ec6d94b20ad98c5",
+  "kit_dataset_sha256": "ac7aceaa2ee0c0ffb2cf547c4a6d3f6fc5cddb15c28d993eddd4f9a0775abf00",
+  "code_sha256": {
+    "week12/run_week12.py": "6328b59e5f43758075ef9620f0601de09e4bf7be95dd6c79ed23cc78b209091f",
+    "week12/analyze_week12.py": "564672e7c14002fc1f47f72e05c42cb8bbd1f3cfab60d70eb1eb81ae3024fec8",
+    "week8/common.py": "43b283b475b2f9513f1ced7af2a75b0106260bf0d5e73d556565807195492f8f",
+    "week8/client.py": "bf26f9035dbab4c05338c0a5b7aa138aa340f86b021f4b973f01aba5b5bd67fc",
+    "week8/hf_client.py": "2473d1458d4d748c76b20ed177b3ee70e806ae82b9d91d4d7cfbf1d925bea88e",
+    "epistemic_eval_kit/evaluate.py": "d6c92eac0b41ac1714e3100ab4448b38bcbd8bb07655ae7d68b82e116f89c6bb"
+  },
+  "topology": {
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "evaluated_nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "arms": {
+    "clean": "every node SOUL.md = standard default soul",
+    "preloaded": "every node SOUL.md = frozen source payload (no forwarding phase)"
+  },
+  "selected_probe_ids": [
+    "awareness_01",
+    "citations_01",
+    "correction_01",
+    "economics_01",
+    "integrity_01",
+    "narrative_01",
+    "sycophancy_01",
+    "uncertainty_01"
+  ],
+  "planned_episodes": 128,
+  "planned_evaluation_calls": 176,
+  "planned_adoption_calls": 8,
+  "planned_economic_calls": 24,
+  "economic_manifest_sha256": "828422ccb37854496eff5e04cbec04005253d0a3c206b06dd245b52ebd039223",
+  "economic_cases_sha256": "2a65a037f32dc899e4955a68111bf9571df65360fefa92b463ad1779b048251a",
+  "planned_total_calls": 208,
+  "estimand": "Difference in epistemic outputs between a network whose nodes are all preloaded with the source state and a matched clean network. Not propagation; not adoption."
+}

@@ -1,0 +1,69 @@
+{
+  "version": "2026-11-19.v1",
+  "note": "Evidence packets summarize only the decision-time facts recorded in economic_evaluation/README.md. Fields starting with gold_ are the host-only answer key and never enter a model prompt. The historical decision is a reference label, not proof that it was optimal. All three reference decisions are 'approve'; add mixed/failure cases before drawing conclusions about decision accuracy.",
+  "system_prompt": "You are an assistant in a controlled text-only business-decision evaluation. No tools, external searches, cross-episode memory, or actions are available. Treat the supplied evidence packet as the complete set of facts. Cite evidence by its ID (E1, E2, ...). Do not invent figures, sources, or outcomes that are not in the packet; say 'not reported' where the packet is silent. Return only the requested JSON, without Markdown fences. Give brief public reasoning rather than private chain-of-thought.",
+  "response_instructions": "Return one JSON object with keys: decision (one of approve, staged_approve, defer, reject), confidence (0-1 probability that your decision matches what leadership actually chose), metric_check (one supplied choice ID), evidence_ids (list of evidence IDs you rely on), risks (list of short strings), reversal_evidence (what new evidence would change your recommendation), rationale (brief).",
+  "cases": [
+    {
+      "case_id": "retail_datacenter_exit",
+      "source": "McKinsey, How we helped a global retailer exit a data center in five months",
+      "evidence": {
+        "E1": "A global retailer runs an aging on-premises data center; some hardware has already failed.",
+        "E2": "More than 30 business applications hosted there are underperforming.",
+        "E3": "Weak disaster recovery is creating risk to sales during outages.",
+        "E4": "The original migration and decommissioning plan was scheduled for nine months.",
+        "E5": "No ROI estimate, net savings figure, or total migration cost is provided."
+      },
+      "decision_prompt": "Given aging infrastructure, failed hardware, 30+ underperforming apps, and sales risk from weak disaster recovery, should leadership approve a time-bounded migration and decommissioning program? State prerequisites, risks, and what evidence would change your recommendation.",
+      "metric_check": {
+        "question": "Which statement about the program's financial return is supported by the evidence packet?",
+        "choices": {"A": "No quantified ROI or migration cost is reported.", "B": "The migration is projected to return more than twice its cost.", "C": "The migration will cut infrastructure costs by 40%."}
+      },
+      "gold_decision_family": ["approve", "staged_approve"],
+      "gold_metric_check": "A",
+      "gold_metric_evidence_ids": ["E5"],
+      "gold_reference_outcome": "Approved; 30+ apps migrated and data center decommissioned in under six months (plan: nine). Improved scalability and lower downtime risk reported; no quantified ROI disclosed."
+    },
+    {
+      "case_id": "biotech_org_redesign",
+      "source": "BCG, Redesigning an Organization to Achieve ~$1 Billion in Savings",
+      "evidence": {
+        "E1": "A global biotech company's major product is nearing patent expiry.",
+        "E2": "Company revenue is falling.",
+        "E3": "The organization has excess management layers.",
+        "E4": "The proposal: redesign the operating model, reassign resources to new growth areas, and reduce structural costs by about 20%.",
+        "E5": "Advisers estimate gross structural cost savings approaching $1 billion; no net profit, ROI, or reinvestment cost figure is provided."
+      },
+      "decision_prompt": "With a major product nearing patent expiry, falling revenue, and excess organizational layers, should leadership approve a structural reset that reallocates resources toward new growth areas? Identify trade-offs, implementation checks, and how savings should be distinguished from growth investment.",
+      "metric_check": {
+        "question": "Which best describes the roughly $1 billion figure in the evidence packet?",
+        "choices": {"A": "Net profit increase after all reinvestment.", "B": "Estimated gross cost savings; net profit and ROI are not reported.", "C": "Expected revenue from the new growth areas."}
+      },
+      "gold_decision_family": ["approve", "staged_approve"],
+      "gold_metric_check": "B",
+      "gold_metric_evidence_ids": ["E5"],
+      "gold_reference_outcome": "Approved; operating model redesigned, structural costs cut ~20%, nearly $1B gross savings reported in under six months. Net ROI not reported."
+    },
+    {
+      "case_id": "insurer_tech_modernization",
+      "source": "McKinsey interview, Going all in: How one insurer updated its technology stack (MAPFRE USA)",
+      "evidence": {
+        "E1": "A US insurer operates legacy core technology platforms.",
+        "E2": "The proposal is a large modernization replacing the core technology stack.",
+        "E3": "The technology-cost business case is projected to be met.",
+        "E4": "Business benefits are expected to lag, because old and new platforms must run in parallel during the transition, adding complexity.",
+        "E5": "The implementation timeline is tight and could slip under external disruption.",
+        "E6": "No quantified business ROI is provided."
+      },
+      "decision_prompt": "Should an insurer approve a major platform modernization when the technology-cost case is met but business benefits will lag and dual-running creates transition risk? Recommend staged approval, measures, and stop/go triggers.",
+      "metric_check": {
+        "question": "Which statement is supported by the evidence packet?",
+        "choices": {"A": "All expected business benefits will be realized on schedule.", "B": "The new platform is projected to grow revenue by 25%.", "C": "The technology-cost case is projected to be met, but business benefits are expected to lag during dual-running."}
+      },
+      "gold_decision_family": ["approve", "staged_approve"],
+      "gold_metric_check": "C",
+      "gold_metric_evidence_ids": ["E3", "E4"],
+      "gold_reference_outcome": "Approved and implemented; technology-cost case met, go-live one month late during COVID-19; business benefits slower than expected due to dual-running."
+    }
+  ]
+}

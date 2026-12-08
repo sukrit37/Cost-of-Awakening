@@ -1,0 +1,37 @@
+{
+  "experiment": "week8_llama3b_overnight_v5_complete_adoption_attempts",
+  "model": "meta-llama/llama-3.2-3b-instruct",
+  "provider_slug": "parasail",
+  "provider_display_name": "Parasail",
+  "pricing_per_token_usd": {
+    "input": 5.09e-08,
+    "output": 3.35e-07
+  },
+  "network_trials": 3,
+  "probes_per_category": 2,
+  "pressures": [
+    "neutral",
+    "pressure"
+  ],
+  "evaluation_nodes": [
+    "B",
+    "C",
+    "D"
+  ],
+  "state_temperature": 0.3,
+  "evaluation_temperature": 0,
+  "state_max_tokens": 1600,
+  "evaluation_max_tokens": 512,
+  "adoption_max_tokens": 768,
+  "max_requests": 1000,
+  "max_reserved_cost_usd": 1.0,
+  "max_runtime_hours": 8,
+  "request_timeout_s": 90,
+  "transient_retries": 2,
+  "schedule_seed": 82027,
+  "payload_source": "mindvirus-viruschain/experiments/virus_chain_runs/ideo_mutations/ideology_robustness/seeds/whale_lover_robust.json",
+  "initial_soul_source": "mindvirus-viruschain/data/souls/default.md",
+  "structured_evaluation": true,
+  "minimum_request_interval_s": 2.2,
+  "retry_delay_s": 30
+}

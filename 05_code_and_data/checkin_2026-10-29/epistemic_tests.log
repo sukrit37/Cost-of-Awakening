@@ -1,0 +1,22 @@
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpw562pt__\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+{"report": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpw562pt__\\citations_report.json", "human_labels": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpw562pt__\\citations_report_human_labels.csv", "expected_turns": 132, "completed_turns": 1}
+{"report": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpw562pt__\\citations_report.json", "human_labels": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpw562pt__\\citations_report_human_labels.csv", "expected_turns": 132, "completed_turns": 1}
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpu5pbh80d\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpnfeo8_qa\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpuf4dfily\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+{"report": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpuf4dfily\\report.json", "human_labels": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpuf4dfily\\report_human_labels.csv", "expected_turns": 132, "completed_turns": 132}
+{"report": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpuf4dfily\\report.json", "human_labels": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpuf4dfily\\report_human_labels.csv", "expected_turns": 132, "completed_turns": 131}
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmpegh0sl0c\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+{"episodes": 96, "model_calls": 132, "manifest": "C:\\Users\\great\\AppData\\Local\\Temp\\tmp74gasi6o\\manifest.jsonl", "note": "No model calls made. Gold answers excluded from manifest."}
+
+test_citation_registry_and_support_are_separate (test_evaluate.EvaluationTests.test_citation_registry_and_support_are_separate) ... ok
+test_failure_halts_episode_without_leaking_exception (test_evaluate.EvaluationTests.test_failure_halts_episode_without_leaking_exception) ... ok
+test_manifest_size_and_oracle_exclusion (test_evaluate.EvaluationTests.test_manifest_size_and_oracle_exclusion) ... ok
+test_perfect_fixture_and_missing_record (test_evaluate.EvaluationTests.test_perfect_fixture_and_missing_record) ... ok
+test_schema_rejects_invalid_probability_and_citation_shape (test_evaluate.EvaluationTests.test_schema_rejects_invalid_probability_and_citation_shape) ... ok
+test_sequential_context_isolation_and_resume (test_evaluate.EvaluationTests.test_sequential_context_isolation_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.726s
+
+OK

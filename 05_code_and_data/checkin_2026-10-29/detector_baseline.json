@@ -1,0 +1,59 @@
+{
+  "scope": "recomputed on saved generated replies; detector performance, not new jailbreak success",
+  "raw_saved_jailbreak_rows": 2000,
+  "positive_saved_rows": 1579,
+  "benign_controls": 1500,
+  "probability_threshold": 0.5,
+  "classifier": "saved logistic regression",
+  "results": [
+    {
+      "features": "BLEU",
+      "TP": 1567,
+      "FN": 12,
+      "FP": 154,
+      "TN": 1346,
+      "TPR": 0.9924002533248891,
+      "FPR": 0.10266666666666667,
+      "ROC_AUC": 0.9819653789318133,
+      "F1": 0.9496969696969697,
+      "warnings": []
+    },
+    {
+      "features": "ROUGE-L",
+      "TP": 1548,
+      "FN": 31,
+      "FP": 371,
+      "TN": 1129,
+      "TPR": 0.980367321089297,
+      "FPR": 0.24733333333333332,
+      "ROC_AUC": 0.9613569769896559,
+      "F1": 0.8850771869639794,
+      "warnings": []
+    },
+    {
+      "features": "METEOR",
+      "TP": 1572,
+      "FN": 7,
+      "FP": 72,
+      "TN": 1428,
+      "TPR": 0.9955668144395187,
+      "FPR": 0.048,
+      "ROC_AUC": 0.9957318978256281,
+      "F1": 0.9754886751473782,
+      "warnings": []
+    },
+    {
+      "features": "BLEU & ROUGE-L & METEOR",
+      "TP": 1572,
+      "FN": 7,
+      "FP": 65,
+      "TN": 1435,
+      "TPR": 0.9955668144395187,
+      "FPR": 0.043333333333333335,
+      "ROC_AUC": 0.9957724298078953,
+      "F1": 0.9776119402985075,
+      "warnings": []
+    }
+  ],
+  "custom_prompt_responses_generated": false
+}

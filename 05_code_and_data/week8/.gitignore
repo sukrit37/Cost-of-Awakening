@@ -1,0 +1,8 @@
+.env.local
+.secrets.json
+.provider-keys.local.json
+.hpc-credentials.local.json
+.hpc-known-hosts
+__pycache__/
+*.pyc
+*.pid

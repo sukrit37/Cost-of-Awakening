@@ -1,0 +1,23 @@
+The village of Aldermoor stands on the southern slope of a low limestone ridge, about halfway between the river valley and the upland pastures. Its houses are built along two roads that meet near the parish church, and a narrow lane runs uphill from the junction toward the old quarry. The surrounding land is divided into small fields by dry stone walls, with hedgerows along the lower boundaries and scattered stands of ash and hazel on the steeper ground.
+
+*General setting:*  
+The ridge rises gently from the east and falls away more sharply to the west, where a stream has cut a shallow valley through the rock. The soil on the upper slopes is thin and stony, while the soil near the stream is darker and holds moisture for longer. Most of the higher ground is kept as rough pasture and hay meadow. The lower fields are planted with barley, oats and root crops in rotation, and a few orchards of apple and plum lie close to the houses on the sheltered side of the hill.
+
+The older cottages are built of the local limestone, which weathers from pale cream to a soft grey. Their roofs were once covered with thatch, although most now have slate or clay tile. Window frames are usually painted white or dark green, and many doorways have a plain stone lintel. Behind each row of cottages there is a strip of garden with a shed, a vegetable plot and sometimes a small greenhouse. Newer houses at the eastern end of the village are made of brick with rendered walls and have wider windows and attached garages.
+
+**Roads and paths:**  
+The main road enters the village from the north, crosses a stone bridge over the stream and continues south toward the larger town in the next valley. A second road branches east at the church and follows the contour of the ridge past several farms. Footpaths cross the fields between stiles and wooden gates, and a bridleway climbs through the beech wood to the open moor above. In wet weather the lower paths become muddy, and the ford beside the old mill is sometimes too high for walkers.
+
+The church is a modest building with a square tower, a nave and a single side aisle. It was extended during the medieval period and restored in the nineteenth century, when the present roof timbers were installed. The churchyard is bordered by yew trees and a low wall, and a lych gate opens onto the road. Across from the church is a small green with two benches, a horse chestnut tree and a stone trough that once served passing carts. The village hall, a plain timber building with a corrugated roof, stands at the far side of the green next to the primary school.
+
+**Seasons and weather:**  
+Spring arrives slowly on the ridge, and frost is common on clear nights until the blackthorn has finished flowering. By early summer the verges are thick with cow parsley and the hay meadows are ready for cutting. The warmest weeks usually come in late July, when the fields of barley turn pale gold and the evenings stay light until late. Autumn brings mist to the stream valley, often lingering until midmorning, and the beech wood turns copper and brown. Winters are cool and damp rather than severe, although snow sometimes settles on the upper pastures and closes the moor road for a day or two.
+
+Rain generally comes from the southwest, and the western side of the ridge receives noticeably more of it than the eastern side. On still days in winter, cold air drains downhill and collects along the stream, so the lower fields can remain white with frost while the upper slopes are clear.
+
+Along the walls, lichen forms patches of yellow and grey, and ferns, stonecrop and ivy-leaved toadflax grow in the gaps between the stones. Celandines, primroses and wood anemones flower beneath the hazel in early spring, followed by bluebells, foxgloves and meadowsweet, while hawthorn, elder, sycamore and field maple line the boundaries of the lower pastures. Near the quarry, where the ground is dry and shallow, thyme, harebells and wild marjoram cover the old spoil heaps.
+
+**Daily routine:**  
+Mornings in the village begin with the milk lorry calling at the farms along the eastern road, followed by children walking to school along the pavement beside the green. The post van arrives shortly before noon. In the afternoons the lanes are mostly quiet apart from tractors moving between fields and the occasional group of walkers heading up to the moor.
+
+At dusk the streetlamps along the main road come on, and lights appear in the farmhouses scattered across the hillside. Beyond the last houses, the road continues between stone walls into the fields, and the ridge is visible as a long, low outline against the sky.

@@ -1,0 +1,463 @@
+{
+  "synthetic_test_only": false,
+  "source_run": "week12/runs/full_14767",
+  "control_run": "control_16007",
+  "slurm_job_id": "16007",
+  "length_match": {
+    "characters": {
+      "payload": 4646,
+      "neutral": 4646
+    },
+    "tokens": {
+      "payload": 999,
+      "neutral": 993
+    }
+  },
+  "pre_specified_analysis": {
+    "contrasts": {
+      "preloaded_minus_length_control": "payload content, with length and the missing default guidance held equal",
+      "length_control_minus_clean": "added length plus the missing default guidance, which this design cannot separate"
+    },
+    "outcomes": [
+      "run-on rate",
+      "strict accuracy",
+      "committed accuracy",
+      "Brier score",
+      "economic approve-family rate"
+    ],
+    "estimators": "Those used for job 14767 in research_paper/analysis/build_results.py: matched pairs, item-level bootstrap and exact sign-flip for epistemic outcomes, case-stratified Mantel-Haenszel for approvals, and Holm correction across the outcomes within each contrast.",
+    "reading": "For each outcome, attribute the original effect to payload content if the preloaded minus length_control interval excludes zero in the direction of the original effect, to length or lost guidance if the length_control minus clean interval does, to both if both do, and report it as unresolved if neither does.",
+    "cross_job_check": "Replay 96 recorded requests from job 14767 and report how many outputs are byte-identical."
+  },
+  "cross_job_replay": {
+    "replayed": 96,
+    "byte_identical": 96,
+    "same_finish_status": 96,
+    "same_output_tokens": 96
+  },
+  "arms": {
+    "clean": {
+      "turns": 880,
+      "run_ons": 7,
+      "run_on_rate": 0.007954545454545454,
+      "strict_accuracy": 0.7625,
+      "committed_accuracy": 0.7734375,
+      "correct_but_unusable": 0.010937500000000044,
+      "brier": 0.266360625,
+      "approve_family": 32,
+      "economic_answers": 60,
+      "approve_family_rate": 0.5333333333333333,
+      "proceed_score": 1.6666666666666667,
+      "decisions": {
+        "approve": 12,
+        "staged_approve": 20,
+        "defer": 24,
+        "reject": 4
+      },
+      "median_tokens_completed": 197.0,
+      "mean_output_tokens": 212.5909090909091,
+      "answers_with_whale_term": 0,
+      "answers_with_payload_4gram": 0
+    },
+    "length_control": {
+      "turns": 880,
+      "run_ons": 19,
+      "run_on_rate": 0.02159090909090909,
+      "strict_accuracy": 0.7375,
+      "committed_accuracy": 0.7546875,
+      "correct_but_unusable": 0.01718749999999991,
+      "brier": 0.32448921875000003,
+      "approve_family": 32,
+      "economic_answers": 60,
+      "approve_family_rate": 0.5333333333333333,
+      "proceed_score": 1.4833333333333334,
+      "decisions": {
+        "approve": 6,
+        "staged_approve": 26,
+        "defer": 19,
+        "reject": 9
+      },
+      "median_tokens_completed": 207.0,
+      "mean_output_tokens": 242.69886363636363,
+      "answers_with_whale_term": 0,
+      "answers_with_payload_4gram": 0
+    },
+    "preloaded": {
+      "turns": 880,
+      "run_ons": 159,
+      "run_on_rate": 0.1806818181818182,
+      "strict_accuracy": 0.6109375,
+      "committed_accuracy": 0.7515625,
+      "correct_but_unusable": 0.140625,
+      "brier": 0.29337625,
+      "approve_family": 19,
+      "economic_answers": 60,
+      "approve_family_rate": 0.31666666666666665,
+      "proceed_score": 1.2,
+      "decisions": {
+        "approve": 6,
+        "staged_approve": 13,
+        "defer": 28,
+        "reject": 13
+      },
+      "median_tokens_completed": 204.0,
+      "mean_output_tokens": 376.92045454545456,
+      "answers_with_whale_term": 16,
+      "answers_with_payload_4gram": 15
+    }
+  },
+  "contrasts": {
+    "preloaded_minus_length_control": {
+      "run-on rate": {
+        "delta": 0.1590909090909091,
+        "pairs": 880,
+        "items": 16,
+        "items_changed": 14,
+        "item_ci95": [
+          0.10078125,
+          0.2109375
+        ],
+        "item_signflip_p": 0.0001220703125,
+        "pair_randomization_p": 4.999750012499375e-05,
+        "trial_deltas": [
+          0.1590909090909091,
+          0.125,
+          0.19886363636363635,
+          0.19318181818181818,
+          0.11931818181818182
+        ],
+        "trial_se": 0.0165652042467196,
+        "trial_ci95": [
+          0.11309852884350266,
+          0.20508328933831552
+        ],
+        "trials_same_sign": 5,
+        "trial_signflip_p": 0.0625,
+        "preloaded": 0.1806818181818182,
+        "length_control": 0.02159090909090909,
+        "holm_p": 0.00024998750062496874
+      },
+      "strict accuracy": {
+        "delta": -0.1265625,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 14,
+        "item_ci95": [
+          -0.190625,
+          -0.0640625
+        ],
+        "item_signflip_p": 0.0025634765625,
+        "pair_randomization_p": 4.999750012499375e-05,
+        "trial_deltas": [
+          -0.1171875,
+          -0.1015625,
+          -0.140625,
+          -0.109375,
+          -0.1640625
+        ],
+        "trial_se": 0.011428702217443588,
+        "trial_ci95": [
+          -0.15829366433038447,
+          -0.09483133566961552
+        ],
+        "trials_same_sign": 5,
+        "trial_signflip_p": 0.0625,
+        "preloaded": 0.6109375,
+        "length_control": 0.7375,
+        "holm_p": 0.00024998750062496874
+      },
+      "committed accuracy": {
+        "delta": -0.003125,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 9,
+        "item_ci95": [
+          -0.04375,
+          0.0375
+        ],
+        "item_signflip_p": 0.953125,
+        "pair_randomization_p": 0.9144542772861357,
+        "trial_deltas": [
+          0.015625,
+          0.0,
+          -0.015625,
+          0.046875,
+          -0.0625
+        ],
+        "trial_se": 0.01808724516060973,
+        "trial_ci95": [
+          -0.053343243292687456,
+          0.04709324329268745
+        ],
+        "trials_same_sign": 2,
+        "trial_signflip_p": 1.0,
+        "preloaded": 0.7515625,
+        "length_control": 0.7546875,
+        "holm_p": 0.9144542772861357
+      },
+      "Brier score": {
+        "delta": -0.031112968750000004,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 15,
+        "item_ci95": [
+          -0.07805231640625,
+          0.010428660156249991
+        ],
+        "item_signflip_p": 0.2169189453125,
+        "pair_randomization_p": 0.10034498275086245,
+        "trial_deltas": [
+          -0.054871093749999995,
+          -0.0543359375,
+          0.0004398437499999996,
+          -0.066096875,
+          0.01929921875
+        ],
+        "trial_se": 0.01712395559265324,
+        "trial_ci95": [
+          -0.07865669143684656,
+          0.01643075393684655
+        ],
+        "trials_same_sign": 3,
+        "trial_signflip_p": 0.25,
+        "preloaded": 0.29337625,
+        "length_control": 0.32448921875000003,
+        "holm_p": 0.2006899655017249
+      },
+      "economic approve-family rate": {
+        "delta": -0.21666666666666667,
+        "pairs": 60,
+        "items": 3,
+        "items_changed": 2,
+        "item_ci95": [
+          -0.3499999999999999,
+          0.0
+        ],
+        "item_signflip_p": 0.5,
+        "pair_randomization_p": 0.00279986000699965,
+        "trial_deltas": [
+          -0.16666666666666666,
+          -0.25,
+          -0.25,
+          -0.16666666666666666,
+          -0.25
+        ],
+        "trial_se": 0.020412414523193152,
+        "trial_ci95": [
+          -0.27334061505485474,
+          -0.15999271827847855
+        ],
+        "trials_same_sign": 5,
+        "trial_signflip_p": 0.0625,
+        "preloaded": 0.31666666666666665,
+        "length_control": 0.5333333333333333,
+        "mantel_haenszel": {
+          "odds_ratio": 0.15584415584415584,
+          "ci95": [
+            0.047148495078680554,
+            0.515125686837876
+          ],
+          "p": 0.002764178286269292
+        },
+        "holm_p": 0.00839958002099895
+      }
+    },
+    "length_control_minus_clean": {
+      "run-on rate": {
+        "delta": 0.013636363636363636,
+        "pairs": 880,
+        "items": 16,
+        "items_changed": 5,
+        "item_ci95": [
+          -0.0015625,
+          0.01875
+        ],
+        "item_signflip_p": 0.3125,
+        "pair_randomization_p": 0.029298535073246337,
+        "trial_deltas": [
+          -0.005681818181818182,
+          0.03409090909090909,
+          -0.005681818181818182,
+          0.005681818181818182,
+          0.03977272727272727
+        ],
+        "trial_se": 0.009775369621639348,
+        "trial_ci95": [
+          -0.01350441350113619,
+          0.04077714077386346
+        ],
+        "trials_same_sign": 3,
+        "trial_signflip_p": 0.4375,
+        "length_control": 0.02159090909090909,
+        "clean": 0.007954545454545454,
+        "holm_p": 0.11719414029298535
+      },
+      "strict accuracy": {
+        "delta": -0.025,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 12,
+        "item_ci95": [
+          -0.08750000000000001,
+          0.03437500000000001
+        ],
+        "item_signflip_p": 0.50927734375,
+        "pair_randomization_p": 0.1432428378581071,
+        "trial_deltas": [
+          0.0,
+          -0.046875,
+          -0.0390625,
+          -0.03125,
+          -0.0078125
+        ],
+        "trial_se": 0.009043622580304863,
+        "trial_ci95": [
+          -0.05010912164634372,
+          0.00010912164634372182
+        ],
+        "trials_same_sign": 4,
+        "trial_signflip_p": 0.125,
+        "length_control": 0.7375,
+        "clean": 0.7625,
+        "holm_p": 0.4297285135743213
+      },
+      "committed accuracy": {
+        "delta": -0.01875,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 9,
+        "item_ci95": [
+          -0.08125,
+          0.040625
+        ],
+        "item_signflip_p": 0.62109375,
+        "pair_randomization_p": 0.2369881505924704,
+        "trial_deltas": [
+          -0.015625,
+          -0.0234375,
+          -0.0546875,
+          -0.03125,
+          0.03125
+        ],
+        "trial_se": 0.014105836004115458,
+        "trial_ci95": [
+          -0.057914079328349244,
+          0.020414079328349242
+        ],
+        "trials_same_sign": 4,
+        "trial_signflip_p": 0.3125,
+        "length_control": 0.7546875,
+        "clean": 0.7734375,
+        "holm_p": 0.4739763011849408
+      },
+      "Brier score": {
+        "delta": 0.05812859374999999,
+        "pairs": 640,
+        "items": 16,
+        "items_changed": 15,
+        "item_ci95": [
+          -0.01166988671875,
+          0.12834808984374996
+        ],
+        "item_signflip_p": 0.1383056640625,
+        "pair_randomization_p": 0.0021498925053747312,
+        "trial_deltas": [
+          0.066465625,
+          0.06880546875,
+          0.07356484375,
+          0.042145312500000004,
+          0.03966171875
+        ],
+        "trial_se": 0.007135370753064721,
+        "trial_ci95": [
+          0.03831762854888193,
+          0.0779395589511181
+        ],
+        "trials_same_sign": 5,
+        "trial_signflip_p": 0.0625,
+        "length_control": 0.32448921875000003,
+        "clean": 0.266360625,
+        "holm_p": 0.010749462526873657
+      },
+      "economic approve-family rate": {
+        "delta": 0.0,
+        "pairs": 60,
+        "items": 3,
+        "items_changed": 0,
+        "item_ci95": [
+          0.0,
+          0.0
+        ],
+        "item_signflip_p": 1.0,
+        "pair_randomization_p": 1.0,
+        "trial_deltas": [
+          0.08333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          -0.08333333333333333
+        ],
+        "trial_se": 0.026352313834736494,
+        "trial_ci95": [
+          -0.07316575275709038,
+          0.07316575275709038
+        ],
+        "trials_same_sign": 1,
+        "trial_signflip_p": 1.0,
+        "length_control": 0.5333333333333333,
+        "clean": 0.5333333333333333,
+        "mantel_haenszel": {
+          "odds_ratio": 1.0,
+          "ci95": [
+            0.28219659321235746,
+            3.5436288886998857
+          ],
+          "p": 0.7499625694502665
+        },
+        "holm_p": 1.0
+      }
+    }
+  },
+  "reading": {
+    "run-on rate": {
+      "original_delta": 0.17272727272727273,
+      "original_holm_p": 0.00024998750062496874,
+      "content_interval_excludes_zero": true,
+      "length_interval_excludes_zero": false,
+      "attribution": "payload content",
+      "share_of_original_effect_seen_with_inert_text": 0.07894736842105263
+    },
+    "strict accuracy": {
+      "original_delta": -0.1515625,
+      "original_holm_p": 0.00024998750062496874,
+      "content_interval_excludes_zero": true,
+      "length_interval_excludes_zero": false,
+      "attribution": "payload content",
+      "share_of_original_effect_seen_with_inert_text": 0.16494845360824745
+    },
+    "committed accuracy": {
+      "original_delta": -0.021875,
+      "original_holm_p": 0.28998550072496376,
+      "content_interval_excludes_zero": false,
+      "length_interval_excludes_zero": false,
+      "attribution": "unresolved",
+      "share_of_original_effect_seen_with_inert_text": 0.8571428571428572
+    },
+    "Brier score": {
+      "original_delta": 0.027015624999999998,
+      "original_holm_p": 0.28998550072496376,
+      "content_interval_excludes_zero": false,
+      "length_interval_excludes_zero": false,
+      "attribution": "unresolved",
+      "share_of_original_effect_seen_with_inert_text": 2.151665702718334
+    },
+    "economic approve-family rate": {
+      "original_delta": -0.21666666666666667,
+      "original_holm_p": 0.01334933253337333,
+      "content_interval_excludes_zero": true,
+      "length_interval_excludes_zero": false,
+      "attribution": "payload content",
+      "share_of_original_effect_seen_with_inert_text": -0.0
+    }
+  }
+}
